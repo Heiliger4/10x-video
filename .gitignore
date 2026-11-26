@@ -1,0 +1,31 @@
+# --- secrets and environments (never commit) ---
+.env
+.venv/
+.vercel
+__pycache__/
+*.pyc
+.cache/
+.claude/
+
+# --- helper files that stay on this computer only ---
+deliverables/
+*.pdf
+STUDY*.md
+transcript*.txt
+kaggle/README.md
+website/README.md
+
+# --- generated, large, or rebuildable (make film / make site recreates them) ---
+website/public/
+outputs/shots/
+outputs/final/
+outputs/smoke/
+outputs/kaggle/
+outputs/clips/
+outputs/keyframes/*.png
+outputs/narration/*/*.wav
+!outputs/narration/cache/*.wav
+outputs/music/*/bed.wav
+outputs/music/bed.wav
+*.raw
+*.pcm

@@ -1,0 +1,128 @@
+[
+  {
+    "shot": "s1_1",
+    "prompt": "sunrise over lush green Ethiopian highlands, mist floating above forested valleys, terraced hills. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 101,
+    "kind": "image",
+    "provider": "hfspace",
+    "key": "d16d906501a7aa8f",
+    "cached": true
+  },
+  {
+    "shot": "s1_2",
+    "prompt": "wide shot from a distance, full figure of Kaldi, a slim Ethiopian boy of about fifteen, short dark curly hair, warm brown skin, wearing a simple off-white cotton gabi wrap over a plain tunic, barefoot, carrying a long wooden herding staff small in the middle of the frame with his whole head and face visible and plenty of space above, walking along a misty hillside path with a small herd of brown, black and white Ethiopian highland goats with short horns, early morning. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 102,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "819f6bebed71db98",
+    "cached": true
+  },
+  {
+    "shot": "s2_1",
+    "prompt": "close-up of a goat nibbling bright red coffee cherries from a small green coffee shrub, glossy leaves. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 201,
+    "kind": "image",
+    "provider": "hfspace",
+    "key": "e83992e75e97265b",
+    "cached": true
+  },
+  {
+    "shot": "s2_2",
+    "prompt": "a small herd of brown, black and white Ethiopian highland goats with short horns leaping and prancing playfully on a sunny green hillside, joyful energy. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 202,
+    "kind": "image",
+    "provider": "hfspace",
+    "key": "a10bdad7474b1774",
+    "cached": true
+  },
+  {
+    "shot": "s2_3",
+    "prompt": "Kaldi, a slim Ethiopian boy of about fifteen, short dark curly hair, warm brown skin, wearing a simple off-white cotton gabi wrap over a plain tunic, barefoot, carrying a long wooden herding staff watching in amazement, eyebrows raised, holding his staff, green hillside softly blurred behind. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 203,
+    "kind": "image",
+    "provider": "hfspace",
+    "key": "4646438bb1f917e9",
+    "cached": true
+  },
+  {
+    "shot": "s3_1",
+    "prompt": "close-up of a boy's hands picking ripe red coffee cherries from a branch, morning light. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 301,
+    "kind": "image",
+    "provider": "hfspace",
+    "key": "62bcdae66f208596",
+    "cached": true
+  },
+  {
+    "shot": "s3_2",
+    "prompt": "Kaldi, a slim Ethiopian boy of about fifteen, short dark curly hair, warm brown skin, wearing a simple off-white cotton gabi wrap over a plain tunic, barefoot, carrying a long wooden herding staff tasting a red coffee cherry, eyes widening with surprise and delight, coffee shrub beside him. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 302,
+    "kind": "image",
+    "provider": "hfspace",
+    "key": "0eb11b9dbbeddf25",
+    "cached": true
+  },
+  {
+    "shot": "s4_1",
+    "prompt": "Kaldi, a slim Ethiopian boy of about fifteen, short dark curly hair, warm brown skin, wearing a simple off-white cotton gabi wrap over a plain tunic, barefoot, carrying a long wooden herding staff offering a handful of red berries to an elderly Ethiopian Orthodox monk with a white beard, wearing a yellow-ochre robe and a small round cap, holding a wooden hand cross at the stone entrance of an old round Ethiopian highland monastery. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 401,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "45b301786e134919",
+    "cached": true
+  },
+  {
+    "shot": "s4_2",
+    "prompt": "coffee beans roasting in a clay pan over an open wood fire, curling smoke, warm firelight, dark stone room. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 402,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "f53bdb7d529ccea7",
+    "cached": true
+  },
+  {
+    "shot": "s4_3",
+    "prompt": "Ethiopian Orthodox monks in ochre robes praying by candlelight at night, small clay cups of dark coffee beside them. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 403,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "2211e1eaa4625a53",
+    "cached": true
+  },
+  {
+    "shot": "s5_1",
+    "prompt": "a traditional black clay jebena coffee pot on glowing coals, steam rising, roasted beans and a wooden mortar nearby. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 501,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "1a2650af56e1bc8c",
+    "cached": true
+  },
+  {
+    "shot": "s5_2",
+    "prompt": "an Ethiopian family of three generations gathered around a coffee ceremony on a grass-strewn floor, woman pouring from a jebena into small cups. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 502,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "6bbcc60771fcb637",
+    "cached": true
+  },
+  {
+    "shot": "s6_1",
+    "prompt": "cups of coffee being enjoyed in a busy modern cafe, warm light, steam rising from cups, diverse people. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 601,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "34a612f190f3cb3b",
+    "cached": true
+  },
+  {
+    "shot": "s6_2",
+    "prompt": "Kaldi, a slim Ethiopian boy of about fifteen, short dark curly hair, warm brown skin, wearing a simple off-white cotton gabi wrap over a plain tunic, barefoot, carrying a long wooden herding staff silhouetted on a highland ridge at golden hour, a small herd of brown, black and white Ethiopian highland goats with short horns prancing around him, warm sunset glow. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+    "seed": 602,
+    "kind": "image",
+    "provider": "cloudflare",
+    "key": "0bbbc976c4fd1ab3",
+    "cached": true
+  }
+]

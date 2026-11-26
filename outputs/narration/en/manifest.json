@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "s1",
+    "wav": "en/s1.wav",
+    "kind": "tts",
+    "model": "gemini-3.8-flash-tts",
+    "duration_s": 22.72,
+    "pause_after_s": 0.6
+  },
+  {
+    "scene": "s2",
+    "wav": "en/s2.wav",
+    "kind": "tts",
+    "model": "gemini-3.8-flash-tts",
+    "duration_s": 27.88,
+    "pause_after_s": 0.6
+  },
+  {
+    "scene": "s3",
+    "wav": "en/s3.wav",
+    "kind": "tts",
+    "model": "gemini-3.8-flash-lite-tts",
+    "duration_s": 20.44,
+    "pause_after_s": 0.6
+  },
+  {
+    "scene": "s4",
+    "wav": "en/s4.wav",
+    "kind": "tts",
+    "model": "gemini-3.8-flash-tts",
+    "duration_s": 25.56,
+    "pause_after_s": 0.6
+  },
+  {
+    "scene": "s5",
+    "wav": "en/s5.wav",
+    "kind": "tts",
+    "model": "gemini-3.8-flash-lite-tts",
+    "duration_s": 21.88,
+    "pause_after_s": 0.6
+  },
+  {
+    "scene": "s6",
+    "wav": "en/s6.wav",
+    "kind": "tts",
+    "model": "gemini-3.8-flash-lite-tts",
+    "duration_s": 23.16,
+    "pause_after_s": 1.0
+  }
+]

@@ -1,0 +1,245 @@
+{
+  "title": "The Goat That Changed the World",
+  "logline": "A young Ethiopian goat herder notices his goats dancing after eating red berries, and his curiosity gives the world coffee.",
+  "audience": "Ethiopian families and the diaspora, plus coffee lovers abroad who have never heard where coffee comes from; watched on a phone, in a social feed.",
+  "intent": "Viewers should feel proud and curious: every cup of coffee carries an Ethiopian story, told here as a beloved legend rather than as verified history.",
+  "language": "en",
+  "languages": [
+    "en",
+    "am"
+  ],
+  "style_block": "cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters",
+  "negative_prompt": "text, watermark, logo, modern clothing, plastic, cartoon, extra fingers, deformed hands",
+  "characters": {
+    "kaldi": "Kaldi, a slim Ethiopian boy of about fifteen, short dark curly hair, warm brown skin, wearing a simple off-white cotton gabi wrap over a plain tunic, barefoot, carrying a long wooden herding staff",
+    "goats": "a small herd of brown, black and white Ethiopian highland goats with short horns",
+    "monk": "an elderly Ethiopian Orthodox monk with a white beard, wearing a yellow-ochre robe and a small round cap, holding a wooden hand cross"
+  },
+  "voice": {
+    "models": [
+      "gemini-3.8-flash-tts",
+      "gemini-3.8-flash-lite-tts",
+      "gemini-3.1-flash-tts-preview",
+      "gemini-2.5-flash-preview-tts"
+    ],
+    "voice_name": "Charon",
+    "style": "Read as a calm, warm documentary narrator, unhurried: ",
+    "style_by_lang": {
+      "am": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "A quiet morning in Ethiopia",
+      "narration": "Long ago, in the green highlands of Ethiopia, there lived a young goat herder named Kaldi. Every day, he took his goats into the hills to graze, watching over them as they wandered through the forests. But one day, something unusual happened.",
+      "shots": [
+        {
+          "id": "s1_1",
+          "size": "extreme wide",
+          "reason": "Establishing shot: where and when we are, before any person appears.",
+          "image_prompt": "sunrise over lush green Ethiopian highlands, mist floating above forested valleys, terraced hills",
+          "motion_prompt": "slow push in, mist drifting gently across the valley",
+          "motion": "push_in",
+          "weight": 1,
+          "seed": 101
+        },
+        {
+          "id": "s1_2",
+          "size": "wide",
+          "reason": "Introduces Kaldi and his herd together, the pair the story is about.",
+          "image_prompt": "wide shot from a distance, full figure of {kaldi} small in the middle of the frame with his whole head and face visible and plenty of space above, walking along a misty hillside path with {goats}, early morning",
+          "motion_prompt": "the boy walks slowly forward, goats graze, camera tracks gently right",
+          "motion": "pan_right",
+          "weight": 1.3,
+          "seed": 102
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "The unusual goats",
+      "narration": "His goats had discovered a small tree covered in bright red berries. After eating them, they became unusually energetic. They jumped, ran and danced around the hills, seemingly forgetting their usual tiredness. Kaldi watched in amazement. What could possibly be making his goats behave this way?",
+      "shots": [
+        {
+          "id": "s2_1",
+          "size": "close-up",
+          "reason": "The berries are the story's object; the audience must see them before the goats change.",
+          "image_prompt": "close-up of a goat nibbling bright red coffee cherries from a small green coffee shrub, glossy leaves",
+          "motion_prompt": "the goat chews, leaves sway softly, static camera",
+          "motion": "push_in",
+          "weight": 1,
+          "seed": 201
+        },
+        {
+          "id": "s2_2",
+          "size": "wide",
+          "reason": "The goats dancing is the hook of the legend and the film's main motif.",
+          "image_prompt": "{goats} leaping and prancing playfully on a sunny green hillside, joyful energy",
+          "motion_prompt": "goats jump and run around the hillside, camera holds steady",
+          "motion": "pan_left",
+          "weight": 1.4,
+          "seed": 202
+        },
+        {
+          "id": "s2_3",
+          "size": "medium close-up",
+          "reason": "Kaldi's amazed face carries the question that drives the rest of the film.",
+          "image_prompt": "{kaldi} watching in amazement, eyebrows raised, holding his staff, green hillside softly blurred behind",
+          "motion_prompt": "he tilts his head slightly, slow push in",
+          "motion": "push_in",
+          "weight": 1,
+          "seed": 203
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Kaldi's discovery",
+      "narration": "Driven by curiosity, Kaldi decided to investigate. He picked some of the mysterious berries and tasted them himself. Soon, he too experienced their stimulating effect. He had stumbled upon something extraordinary.",
+      "shots": [
+        {
+          "id": "s3_1",
+          "size": "insert",
+          "reason": "Hands picking the cherries: the act of curiosity, in close detail.",
+          "image_prompt": "close-up of a boy's hands picking ripe red coffee cherries from a branch, morning light",
+          "motion_prompt": "fingers gently pluck a cherry, shallow focus, static camera",
+          "motion": "static",
+          "weight": 1,
+          "seed": 301
+        },
+        {
+          "id": "s3_2",
+          "size": "medium",
+          "reason": "Kaldi tasting and feeling the effect, his own transformation mirrors the goats'.",
+          "image_prompt": "{kaldi} tasting a red coffee cherry, eyes widening with surprise and delight, coffee shrub beside him",
+          "motion_prompt": "he bites the cherry and smiles, slow push in",
+          "motion": "push_in",
+          "weight": 1.2,
+          "seed": 302
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "The monastery",
+      "narration": "Excited by what he had discovered, Kaldi shared the berries with the monks at a nearby monastery. At first, they were uncertain about this strange fruit. But when the berries were roasted, their rich aroma filled the air. The monks prepared a drink from them and discovered that it helped them stay awake during long hours of prayer.",
+      "shots": [
+        {
+          "id": "s4_1",
+          "size": "wide",
+          "reason": "New place: the monastery shifts the story from the hills to people and faith.",
+          "image_prompt": "{kaldi} offering a handful of red berries to {monk} at the stone entrance of an old round Ethiopian highland monastery",
+          "motion_prompt": "the monk leans in to look, camera static",
+          "motion": "pull_out",
+          "weight": 1.2,
+          "seed": 401
+        },
+        {
+          "id": "s4_2",
+          "size": "close-up",
+          "reason": "Roasting over fire: the turning point where fruit becomes coffee, shown through smoke and aroma.",
+          "image_prompt": "coffee beans roasting in a clay pan over an open wood fire, curling smoke, warm firelight, dark stone room",
+          "motion_prompt": "smoke curls upward, embers glow, static camera",
+          "motion": "push_in",
+          "weight": 1,
+          "seed": 402
+        },
+        {
+          "id": "s4_3",
+          "size": "medium",
+          "reason": "Monks praying by candlelight with cups: why coffee mattered to them.",
+          "image_prompt": "Ethiopian Orthodox monks in ochre robes praying by candlelight at night, small clay cups of dark coffee beside them",
+          "motion_prompt": "candle flames flicker, slow pan right",
+          "motion": "pan_right",
+          "weight": 1.2,
+          "seed": 403
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "A discovery spreads",
+      "narration": "What began with a curious herd of goats became a discovery that would travel far beyond the Ethiopian highlands. Across generations, coffee became part of Ethiopia's culture and traditions, before spreading across the world.",
+      "shots": [
+        {
+          "id": "s5_1",
+          "size": "close-up",
+          "reason": "Grinding and brewing link the legend to the coffee viewers know.",
+          "image_prompt": "a traditional black clay jebena coffee pot on glowing coals, steam rising, roasted beans and a wooden mortar nearby",
+          "motion_prompt": "steam rises from the spout, slow push in",
+          "motion": "push_in",
+          "weight": 1,
+          "seed": 501
+        },
+        {
+          "id": "s5_2",
+          "size": "wide",
+          "reason": "A family gathering shows coffee passing across generations.",
+          "image_prompt": "an Ethiopian family of three generations gathered around a coffee ceremony on a grass-strewn floor, woman pouring from a jebena into small cups",
+          "motion_prompt": "coffee pours in a thin stream, gentle pan left",
+          "motion": "pan_left",
+          "weight": 1.2,
+          "seed": 502
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "From Ethiopia to the world",
+      "narration": "Today, billions of cups are enjoyed around the world. Yet every cup carries a connection to a remarkable African heritage. And according to one beloved Ethiopian legend, it all began with a young herder, a curious discovery, and a few dancing goats.",
+      "pause_after_s": 1.0,
+      "shots": [
+        {
+          "id": "s6_1",
+          "size": "medium",
+          "reason": "Montage beat: coffee today, everywhere, closes the loop from one hill to the world.",
+          "image_prompt": "cups of coffee being enjoyed in a busy modern cafe, warm light, steam rising from cups, diverse people",
+          "motion_prompt": "steam rises, slow pan right",
+          "motion": "pan_right",
+          "weight": 1,
+          "seed": 601
+        },
+        {
+          "id": "s6_2",
+          "size": "wide",
+          "reason": "Return to Kaldi and the dancing goats at golden hour: the motif comes back to end the film.",
+          "image_prompt": "{kaldi} silhouetted on a highland ridge at golden hour, {goats} prancing around him, warm sunset glow",
+          "motion_prompt": "goats leap, the boy raises his staff, slow pull out",
+          "motion": "pull_out",
+          "weight": 1.4,
+          "seed": 602
+        }
+      ]
+    }
+  ],
+  "music": {
+    "caption": "gentle Ethiopian-inspired instrumental score, soft krar and masenqo, warm strings pad, light hand percussion, nostalgic and hopeful, sparse, no vocals",
+    "bpm": 76,
+    "key": "D minor",
+    "cues": [
+      {
+        "at_scene": "s1",
+        "note": "quiet pad and krar, morning calm"
+      },
+      {
+        "at_scene": "s2",
+        "note": "light playful percussion enters with the dancing goats"
+      },
+      {
+        "at_scene": "s4",
+        "note": "warmer, reverent strings at the monastery"
+      },
+      {
+        "at_scene": "s6",
+        "note": "theme returns, swells into the end title"
+      }
+    ]
+  },
+  "end_card": {
+    "title": "ETHIOPIA — THE HOME OF COFFEE",
+    "tagline": "Some discoveries change history. Others change the way the world wakes up.",
+    "disclaimer": "AI-assisted historical storytelling. Made with AI. The story of Kaldi is a traditional legend, not a verified historical account.",
+    "duration_s": 5
+  }
+}

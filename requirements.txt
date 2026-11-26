@@ -1,0 +1,6 @@
+requests
+jsonschema
+python-dotenv
+gradio_client
+numpy
+markdown
