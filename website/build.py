@@ -9,7 +9,7 @@ Generated from the repository, nothing hand-written per film. Written into websi
   docs/*.html        the markdown docs as pages
   media/             web-size films (720p), posters, keyframes, subtitles
   files/             storyboard.json, runs.jsonl, am.json (the raw evidence)
-Optional: SITE_AUTHOR="Your Name" make site   puts a byline on the site (omitted by default).
+The byline is "Kidus Paulos"; override with SITE_AUTHOR="Other Name" make site.
 """
 import collections
 import html
@@ -32,6 +32,8 @@ import diagram  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUTS = ROOT / "outputs"
 SITE = ROOT / "website" / "public"
+AUTHOR = os.environ.get("SITE_AUTHOR", "Kidus Paulos")
+REPO = "https://github.com/Heiliger4/10x-video"
 MEDIA = SITE / "media"
 WEB = ROOT / "website" / "src"
 FILMS = [("en", "9x16", "720:1280"), ("en", "16x9", "1280:720"), ("am", "9x16", "720:1280"), ("am", "16x9", "1280:720")]
@@ -147,7 +149,7 @@ def build_data(sb):
     return {"title": sb["title"], "logline": sb["logline"], "audience": sb["audience"], "intent": sb["intent"],
             "style_block": sb["style_block"], "characters": sb["characters"], "films": films, "scenes": scenes,
             "end_card": sb["end_card"], "amharic_reviewed": tr.get("reviewed", False),
-            "author": os.environ.get("SITE_AUTHOR", ""), "stats": log_stats(),
+            "author": AUTHOR, "repo": REPO, "stats": log_stats(),
             "journal": {"failures": journal("FAILURES", "failure"), "experiments": journal("EXPERIMENTS", "experiment")},
             "docs": [{"name": n, "title": t} for n, t in DOCS if n != "STORY"], "diagram": diagram.html_block()}
 
@@ -172,9 +174,10 @@ SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <aside class="rail"><a class="brand" href="{p}index.html#film">{mark}<span><b>The Goat That Changed the World</b><small>Heritage Short</small></span></a>
 <nav class="nav" aria-label="Sections">{nav}</nav>
 <div class="rail-h">Documents</div><nav class="nav docs" aria-label="Documents">{docs}</nav>
+{credit}
 <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></aside>
 <main id="app" tabindex="-1">{body}</main></div>
-<footer class="foot"><b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kaldi is a traditional legend, not a verified historical account.</footer>
+<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kaldi is a traditional legend, not a verified historical account.</footer>
 {script}</body></html>"""
 
 ROUTES = [("film", "Film"), ("storyboard", "Storyboard"), ("pipeline", "Pipeline"), ("telemetry", "Telemetry"), ("journal", "Journal")]
@@ -184,7 +187,12 @@ def page(title, body, prefix, active, script):
     nav = "".join(f'<a href="{prefix}index.html#{r}" data-route="{r}"{" aria-current=page" if r == active else ""}>{t}</a>'
                   for r, t in ROUTES)
     docs = "".join(f'<a href="{prefix}docs/{n}.html"{" aria-current=page" if n == active else ""}>{t}</a>' for n, t in DOCS)
-    return SHELL.format(title=html.escape(title), p=prefix, mark=MARK, nav=nav, docs=docs, body=body, script=script)
+    initials = "".join(w[0] for w in AUTHOR.split()[:2]).upper()
+    credit = (f'<div class="credit"><span class="avatar" aria-hidden="true">{html.escape(initials)}</span><div>'
+              f'<b>{html.escape(AUTHOR)}</b><a href="{REPO}" target="_blank" rel="noopener">Source on GitHub ↗</a></div></div>')
+    by = f'<span class="foot-by">© 2026 {html.escape(AUTHOR)}</span>'
+    return SHELL.format(title=html.escape(title), p=prefix, mark=MARK, nav=nav, docs=docs, body=body, script=script,
+                        credit=credit, by=by)
 
 
 def doc_body(name):

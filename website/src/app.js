@@ -24,6 +24,31 @@
   if (!$('#loading')) return;   // documentation pages need nothing more
 
   const app = $('#app');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = 'IntersectionObserver' in window && !reduce
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { threshold: .06, rootMargin: '0px 0px -3% 0px' }) : null;
+  function polish(scope = app) {             // staggered reveal as things scroll into view
+    $$('h2, .panel, .card, .stage-card, .kpi, details.j, .links a, .diagram, .chap, .hero-facts li', scope).forEach((el, i) => {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 55 + 'ms');
+      io ? io.observe(el) : el.classList.add('in');
+    });
+  }
+  function countUp(scope = app) {
+    $$('[data-count]', scope).forEach(el => {
+      const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+      if (reduce) { el.textContent = end + suf; return; }
+      const tick = now => { const p = Math.min(1, (now - t0) / 1100); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }
+  function bars(scope = app) {
+    $$('.bar i[data-w]', scope).forEach(i => { i.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = i.dataset.w; })); });
+  }
+  const ART = `<svg class="hero-art" viewBox="0 0 420 320" aria-hidden="true"><path d="M10 300C130 220 220 215 410 50" fill="none" stroke="var(--green)" stroke-width="3" opacity=".55"/>
+    ${[[70, 262, -32], [135, 232, 28], [190, 214, -36], [248, 176, 30], [300, 142, -34], [352, 98, 28]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="38" ry="14" transform="rotate(${r} ${x} ${y})" fill="var(--green)" opacity=".28"/>`).join('')}
+    ${[[160, 262], [178, 276], [196, 258], [286, 196], [304, 210], [322, 192], [338, 172]].map(([x, y]) => `<g><circle cx="${x}" cy="${y}" r="13" fill="var(--accent)" opacity=".85"/><circle cx="${x - 4}" cy="${y - 4}" r="3.5" fill="#fff" opacity=".4"/></g>`).join('')}</svg>`;
   const state = { lang: 'en', fmt: matchMedia('(max-width: 900px)').matches ? '9x16' : '16x9', seek: null, scene: 'all', journal: 'failures' };
   let D;
 
@@ -33,23 +58,35 @@
 
   // ---------- Film ----------
   function viewFilm() {
+    const shotCount = D.scenes.reduce((n, s) => n + s.shots.length, 0);
+    const initials = (D.author || '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
     app.innerHTML = `
-      <div class="head"><div><p class="kicker">Heritage Short · An Ethiopian legend</p>
-        <h1>${esc(D.title)}</h1><p class="lede">${esc(D.logline)}</p>${D.author ? `<p class="muted">By ${esc(D.author)}</p>` : ''}</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          ${seg('lang', 'Narration language', [['en', 'English'], ['am', '<span class="am">አማርኛ</span> Amharic']], state.lang)}
-          ${seg('fmt', 'Format', [['9x16', 'Vertical 9:16'], ['16x9', 'Horizontal 16:9']], state.fmt)}</div></div>
+      <section class="hero">${ART}
+        <p class="kicker">Heritage Short · An Ethiopian legend</p>
+        <h1>${esc(D.title)}</h1>
+        <p class="lede">${esc(D.logline)}</p>
+        ${D.author ? `<div class="byline"><span class="avatar" aria-hidden="true">${esc(initials)}</span><div><b>A film by ${esc(D.author)}</b><small>Story, pipeline and website</small></div></div>` : ''}
+        <div class="hero-actions"><button class="btn primary" id="watch" type="button">▶ Watch the film</button>
+          <a class="btn" href="#storyboard">Explore the storyboard</a><a class="btn" href="#pipeline">How it's made</a></div>
+        <ul class="hero-facts"><li><b>${D.scenes.length}</b> scenes</li><li><b>${shotCount}</b> shots</li><li><b>2</b> languages</li>
+          <li><b>${mmss(D.films.en.duration)}</b> minutes</li><li><b>$0</b> spent</li></ul>
+      </section>
+      <div class="controls-row" id="player">
+        ${seg('lang', 'Narration language', [['en', 'English'], ['am', '<span class="am">አማርኛ</span> Amharic']], state.lang)}
+        ${seg('fmt', 'Format', [['9x16', 'Vertical 9:16'], ['16x9', 'Horizontal 16:9']], state.fmt)}
+      </div>
       <div class="film">
-        <div><div class="stage" id="stage"><video id="vid" controls playsinline preload="metadata"></video></div>
+        <div><div class="stage-wrap" id="swrap"><div class="stage" id="stage"><video id="vid" controls playsinline preload="metadata"></video></div></div>
           <div class="facts" id="facts"></div>
           <div class="caption" id="cap" aria-live="polite"></div></div>
         <div><div class="lab" style="margin-bottom:10px">Chapters</div><div class="chaps" id="chaps"></div></div>
       </div>
       ${D.amharic_reviewed ? '' : '<p class="note">The Amharic narration is an AI translation that was corrected by hand. It still needs review by a native speaker. The Amharic film has English subtitles burned in.</p>'}
       <h2>Who it's for</h2>
-      <div class="two"><div class="panel"><div class="lab">Audience</div><p style="margin:0">${esc(D.audience)}</p></div>
-      <div class="panel"><div class="lab">What they should feel</div><p style="margin:0">${esc(D.intent)}</p></div></div>`;
+      <div class="two"><div class="panel q"><div class="lab">Audience</div><p style="margin:0">${esc(D.audience)}</p></div>
+      <div class="panel q"><div class="lab">What they should feel</div><p style="margin:0">${esc(D.intent)}</p></div></div>`;
     const vid = $('#vid');
+    $('#watch').onclick = () => { $('#player').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); vid.play().catch(() => {}); };
     const films = () => D.films[state.lang];
     const starts = () => D.scenes.map(s => films().scenes[s.id][0]);
     const sceneAt = t => { const st = starts(); let i = 0; st.forEach((s, k) => { if (t + 0.05 >= s) i = k; }); return i; };
@@ -67,7 +104,8 @@
       $('#chaps').innerHTML = D.scenes.map((sc, i) => `
         <button class="chap" type="button" data-i="${i}" aria-current="false">
           <img src="${root}media/shots/${sc.shots[0].id}.jpg" alt="" loading="lazy" width="60" height="60">
-          <span><small>Scene ${i + 1}</small><b>${esc(sc.title)}</b></span><time>${mmss(films().scenes[sc.id][0])}</time></button>`).join('');
+          <span><small>Scene ${i + 1}</small><b>${esc(sc.title)}</b></span><time>${mmss(films().scenes[sc.id][0])}</time><i class="prog"></i></button>`).join('');
+      polish($('#chaps'));
       $$('#chaps .chap').forEach(b => b.onclick = () => { vid.currentTime = starts()[+b.dataset.i]; vid.play().catch(() => {}); });
     }
     function facts() {
@@ -80,6 +118,7 @@
     function load(keepTime, play) {
       $('#stage').className = 'stage ' + (state.fmt === '9x16' ? 'v' : 'h');
       vid.poster = `${root}media/film_${state.lang}_${state.fmt}.jpg`;
+      $('#swrap').style.setProperty('--poster', `url(${vid.poster})`);
       vid.src = `${root}media/film_${state.lang}_${state.fmt}.mp4`;
       vid.addEventListener('loadedmetadata', () => {
         if (state.seek != null) { vid.currentTime = state.seek; state.seek = null; vid.play().catch(() => {}); }
@@ -99,7 +138,11 @@
       state.fmt = b.dataset.v; $$('#fmt button').forEach(x => x.setAttribute('aria-pressed', x === b));
       load(t, play);
     });
-    vid.addEventListener('timeupdate', () => caption(sceneAt(vid.currentTime)));
+    vid.addEventListener('timeupdate', () => {
+      const t = vid.currentTime, i = sceneAt(t), st = starts(), end = i + 1 < st.length ? st[i + 1] : films().duration;
+      caption(i);
+      $$('#chaps .prog').forEach((p, k) => { p.style.width = k < i ? '100%' : k === i ? Math.min(100, 100 * (t - st[i]) / Math.max(1, end - st[i])) + '%' : '0%'; });
+    });
     load(0, false);
   }
 
@@ -121,6 +164,7 @@
           <div class="body"><div class="meta"><span class="chip">${esc(s.size)}</span><span class="chip">${esc(s.motion.replace('_', ' '))}</span></div>
           <div class="reason">${esc(s.reason)}</div></div></button>`).join('');
       $$('#cards .card').forEach(c => c.onclick = () => open(shots.find(s => s.id === c.dataset.id)));
+      polish($('#cards'));
     }
     function open(s) {
       const dlg = $('#dlg'), st = D.films[state.lang].shots[s.id];
@@ -189,20 +233,20 @@
         <p class="lede">Every model call and render is logged as one line in <code class="mono">runs.jsonl</code>. These numbers are computed from that file when the site is built.</p></div>
         <a class="btn" href="${root}files/runs.jsonl" download>Download runs.jsonl</a></div>
       <div class="kpis">
-        <div class="kpi"><b>${S.rows}</b><span>logged runs</span></div>
-        <div class="kpi"><b>${S.ok}</b><span>successful calls and renders</span></div>
-        <div class="kpi"><b>${S.hits}</b><span>cache hits (work not repeated)</span></div>
-        <div class="kpi"><b>${share}%</b><span>cache share of all work</span></div>
-        <div class="kpi"><b>${S.fail}</b><span>failed attempts, all documented</span></div>
+        <div class="kpi"><b data-count="${S.rows}">0</b><span>logged runs</span></div>
+        <div class="kpi"><b data-count="${S.ok}">0</b><span>successful calls and renders</span></div>
+        <div class="kpi"><b data-count="${S.hits}">0</b><span>cache hits (work not repeated)</span></div>
+        <div class="kpi"><b data-count="${share}" data-suffix="%">0%</b><span>cache share of all work</span></div>
+        <div class="kpi"><b data-count="${S.fail}">0</b><span>failed attempts, all documented</span></div>
         <div class="kpi"><b>$0</b><span>spent: free tiers only</span></div></div>
       <h2>By stage</h2>
       <div class="panel scroll"><table class="t"><thead><tr><th>Stage</th><th class="n">OK</th><th class="n">Failed</th><th class="n">Cached</th><th class="n">Median</th><th>Total time</th></tr></thead><tbody>
         ${S.stages.map(s => `<tr><td>${esc(s.stage)}</td><td class="n">${s.ok}</td><td class="n">${s.fail}</td><td class="n">${s.hits}</td>
           <td class="n">${s.median_s == null ? '–' : s.median_s + ' s'}</td>
-          <td><div class="bar" title="${s.total_s} s"><i style="width:${Math.max(2, 100 * s.total_s / maxT)}%"></i></div></td></tr>`).join('')}</tbody></table></div>
+          <td><div class="bar" title="${s.total_s} s"><i data-w="${Math.max(2, 100 * s.total_s / maxT)}%"></i></div></td></tr>`).join('')}</tbody></table></div>
       <div class="two" style="margin-top:16px">
         <div class="panel"><h3>Models and tools used</h3>${S.models.map(m => `<div class="row"><span class="m">${esc(m.model)}</span><b class="mono">${m.n}</b>
-          <div class="bar g" style="grid-column:1/-1"><i style="width:${100 * m.n / maxM}%"></i></div></div>`).join('')}</div>
+          <div class="bar g" style="grid-column:1/-1"><i data-w="${100 * m.n / maxM}%"></i></div></div>`).join('')}</div>
         <div class="panel"><h3>What failed</h3>${S.failures.map(f => `<div class="row"><span>${esc(f.label)}</span><b class="mono">${f.n}×</b>
           <small>${esc(f.model)} · ${esc(f.stages.join(', '))}</small></div>`).join('')}
           <p class="muted" style="font-size:13px;margin:12px 0 0">The story behind each one is in the <a href="#journal" style="color:var(--accent)">journal</a>.</p></div></div>`;
@@ -223,6 +267,7 @@
     function list() {
       $('#jl').innerHTML = J[state.journal].map(j => `<details class="j"><summary><span class="chip">${esc(j.id || j.date || '')}</span><span>${esc(j.title)}</span></summary>
         <div class="inner">${j.html}</div></details>`).join('');
+      polish($('#jl'));
     }
     $$('#jt button').forEach(b => b.onclick = () => { state.journal = b.dataset.v; $$('#jt button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); });
     list();
@@ -236,6 +281,8 @@
     $$('.rail .nav:not(.docs) a').forEach(a => a.setAttribute('aria-current', a.dataset.route === r ? 'page' : 'false'));
     document.title = `${names[r]} · ${D.title}`;
     views[r](); window.scrollTo(0, 0);
+    app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
+    polish(); countUp(); bars();
   }
   addEventListener('hashchange', route);
   fetch(root + 'data.json').then(r => r.json()).then(d => { D = d; route(); })
