@@ -7,6 +7,7 @@ and outputs/shots/<lang>/timeline.json (used by assemble), for every language.
 """
 import hashlib
 import json
+import os
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -16,7 +17,8 @@ from storyboard import languages, load
 
 FPS = 24
 ASPECTS = {"16x9": (1920, 1080), "9x16": (1080, 1920)}
-OUT = OUTPUTS / "shots"
+WAN = os.environ.get("VARIANT", "kenburns") == "wan"   # VARIANT=wan: use Wan 2.2 clips from outputs/clips
+OUT = OUTPUTS / ("shots_wan" if WAN else "shots")
 CLIPS = OUTPUTS / "clips"
 
 
@@ -45,7 +47,7 @@ def render(job):
     w, h = ASPECTS[aspect]
     frames = round(dur * FPS)
     clip = CLIPS / f"{sh['id']}.mp4"
-    src = clip if clip.exists() else OUTPUTS / "keyframes" / f"{sh['id']}.png"
+    src = clip if (WAN and clip.exists()) else OUTPUTS / "keyframes" / f"{sh['id']}.png"
     key = input_hash("shot", file_hash(src), sh["motion"], frames, aspect, src.suffix)
     dst = OUT / lang / aspect / f"{sh['id']}.mp4"
     stamp = dst.with_suffix(".key")

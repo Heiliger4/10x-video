@@ -5,18 +5,21 @@
   loudness  two-pass loudnorm to -14 LUFS, true peak -1 dB
   text      burned-in subtitles (<=2 lines, ~40 chars/line, vertical safe area) + AI end card
 For every language: writes outputs/final/film_<lang>_16x9.mp4, film_<lang>_9x16.mp4 and subtitles_<lang>.srt.
-English subtitles are burned into every language's film (timed to that language's narration).
+Subtitles in the film's own language are burned in (Amharic film: Amharic, Noto Sans Ethiopic); the English text for the Amharic timing is exported as subtitles_am_en.srt.
 """
 import json
 import re
 import subprocess
 import sys
+import os
 import time
 
 from common import OUTPUTS, ROOT, log_run
 from storyboard import languages, load, localized
 
-FINAL = OUTPUTS / "final"
+WAN = os.environ.get("VARIANT", "kenburns") == "wan"
+SHOTS = OUTPUTS / ("shots_wan" if WAN else "shots")
+FINAL = OUTPUTS / ("final_wan" if WAN else "final")
 WORK = FINAL / "work"
 ASPECTS = {"16x9": (1920, 1080), "9x16": (1080, 1920)}
 MAX_LINE = 40
@@ -89,7 +92,7 @@ def build_cues(sb, narr):
     return cues, t
 
 
-def write_ass(path, w, h, cues, body_end, card):
+def write_ass(path, w, h, cues, body_end, card, font="Noto Sans"):
     vertical = h > w
     fs, mv, ml = (60, 430, 90) if vertical else (52, 70, 160)
     head = f"""[Script Info]
@@ -101,7 +104,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Noto Sans,{fs},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,{ml},{ml},{mv},1
+Style: Sub,{font},{fs},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,{ml},{ml},{mv},1
 Style: Title,Noto Serif,{86 if vertical else 92},&H006DC4F2,&H006DC4F2,&H00000000,&H00000000,1,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
 Style: Tag,Noto Serif,{50 if vertical else 46},&H00EEEEEE,&H00EEEEEE,&H00000000,&H00000000,0,1,0,0,100,100,0,0,1,0,0,5,90,90,0,1
 Style: Note,Noto Sans,{34 if vertical else 30},&H00AAAAAA,&H00AAAAAA,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,90,90,0,1
@@ -162,13 +165,16 @@ def mix_audio(lang, narr_list, total):
 
 
 def build(sb, lang, src_lang):
-    """One language: its own narration and timing; English subtitles burned in; native-language SRT beside."""
+    """One language: its own narration and timing; own-language subtitles burned in; other-language SRT beside."""
     lsb = localized(sb, lang)
     narr_list = json.loads((OUTPUTS / "narration" / lang / "manifest.json").read_text())
     narr = {n["scene"]: n for n in narr_list}
-    timeline = json.loads((OUTPUTS / "shots" / lang / "timeline.json").read_text())
-    burn_cues, _ = build_cues(localized(sb, src_lang), narr)  # English text on this language's timing
+    timeline = json.loads((SHOTS / lang / "timeline.json").read_text())
     native_cues, _ = build_cues(lsb, narr)
+    # burned-in subtitles are in the film's own language; the other language goes to a separate .srt
+    other_cues, _ = build_cues(localized(sb, src_lang), narr)  # English text on this language's timing
+    burn_cues = native_cues
+    font = "Noto Sans Ethiopic" if lang != src_lang else "Noto Sans"
     pic_end = sum(s["duration_s"] for s in timeline)
     card = lsb["end_card"]
     total = pic_end + card["duration_s"]
@@ -176,17 +182,17 @@ def build(sb, lang, src_lang):
     mixed, loud = mix_audio(lang, narr_list, total)
     write_srt(FINAL / f"subtitles_{lang}.srt", native_cues)
     if lang != src_lang:
-        write_srt(FINAL / f"subtitles_{lang}_{src_lang}.srt", burn_cues)
+        write_srt(FINAL / f"subtitles_{lang}_{src_lang}.srt", other_cues)
     for aspect, (w, h) in ASPECTS.items():
         lst = WORK / f"concat_{lang}_{aspect}.txt"
         black = WORK / f"black_{aspect}.mp4"
         run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
              f"color=c=0x0d0906:s={w}x{h}:r=24:d={card['duration_s']}", "-c:v", "libx264", "-crf", "18",
              "-pix_fmt", "yuv420p", str(black)])
-        lst.write_text("".join(f"file '{OUTPUTS / 'shots' / lang / aspect / (s['shot'] + '.mp4')}'\n"
+        lst.write_text("".join(f"file '{SHOTS / lang / aspect / (s['shot'] + '.mp4')}'\n"
                                for s in timeline) + f"file '{black}'\n")
         ass = WORK / f"subs_{lang}_{aspect}.ass"
-        write_ass(ass, w, h, burn_cues, pic_end, card)
+        write_ass(ass, w, h, burn_cues, pic_end, card, font)
         out = FINAL / f"film_{lang}_{aspect}.mp4"
         run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(mixed),
              "-vf", f"ass={ass}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",

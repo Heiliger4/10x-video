@@ -1,8 +1,12 @@
 PY := .venv/bin/python
 P  := cd pipeline &&
 
-.PHONY: kaggle-pack film setup validate translate narration keyframes music shots assemble smoke clean
+.PHONY: kaggle-pack film setup validate translate narration keyframes music shots assemble film-wan smoke clean
 film: setup validate translate narration keyframes music shots assemble   ## whole pipeline, cached
+
+film-wan: setup narration music   ## second cut: same voice and score, Wan 2.2 clips from outputs/clips -> outputs/final_wan/
+	$(P) VARIANT=wan ../$(PY) shots.py
+	$(P) VARIANT=wan ../$(PY) assemble.py
 
 setup:
 	@test -x $(PY) || (uv venv -q .venv && uv pip install -q --python $(PY) -r requirements.txt)

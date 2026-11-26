@@ -1,6 +1,6 @@
 # Experiments
 
-Format: hypothesis → change → result → decision. Evidence is in `runs.jsonl`, `FAILURES.md` or the files named. Entries E1–E8 and E13–E16 are done; E9–E12 are planned and have no result yet.
+Format: hypothesis → change → result → decision. Evidence is in `runs.jsonl`, `FAILURES.md` or the files named. Entries E1–E8 and E13–E17 are done; E9 is partly done (GPU cost measured, blind preference test not run); E10–E12 are planned and have no result yet.
 
 ## E1 — Can the free Gemini key cover every stage?
 - **Hypothesis:** one Gemini key can do script, narration, keyframes and music, as last year's version of this challenge allowed.
@@ -29,13 +29,13 @@ Format: hypothesis → change → result → decision. Evidence is in `runs.json
 ## E5 — One square keyframe for both aspect ratios
 - **Hypothesis:** a 1024² image with the subject centred can be cropped to both 16:9 and 9:16 without losing the subject, halving image generation.
 - **Change:** every prompt ends with the style block's "subject centred in frame"; the shot stage crops the centre before zooming.
-- **Result:** 13 of 14 shots worked in both crops. s1_2 lost Kaldi's head in 16:9 (he filled the frame vertically).
+- **Result:** 13 of 14 shots worked in both crops. s1_2 lost Kalid's head in 16:9 (he filled the frame vertically).
 - **Decision:** keep the approach; fix framing in the prompt (E6).
 
 ## E6 — Fixing a bad crop in the prompt, not in the edit
 - **Hypothesis:** asking for a wide shot with "whole head and face visible and plenty of space above" fixes the s1_2 crop.
 - **Change:** one prompt in `storyboard.json`.
-- **Result:** the new keyframe shows Kaldi's full head and face in the 16:9 frame (checked a frame at 16 s). Only s1_2's keyframe and its two clips regenerated.
+- **Result:** the new keyframe shows Kalid's full head and face in the 16:9 frame (checked a frame at 16 s). Only s1_2's keyframe and its two clips regenerated.
 
 ## E7 — Do the caches regenerate only what changed?
 - **Hypothesis:** changing one prompt and filling 7 missing keyframes regenerates exactly 8 keyframes and 16 clips.
@@ -48,9 +48,9 @@ Format: hypothesis → change → result → decision. Evidence is in `runs.json
 - **Result:** premix −20.4 LUFS → final −14.2 LUFS integrated (ebur128 on `film_16x9.mp4`). Sample peak −0.7 dBFS. True peak still needs checking.
 
 ## Planned (no result yet)
-- **E9 — Ken Burns vs Wan 2.2 clip:** same shot (s2_2, dancing goats) as a pan/zoom and as a Wan 2.2 TI2V-5B clip at 480p; blind preference test with 5 people; record GPU minutes.
+- **E9 — Ken Burns vs Wan 2.2 clip:** done in part, see E17 (cost and settings measured, both cuts built). Still to run: a blind preference test with 5 people on one shot (s2_2).
 - **E10 — Score candidates:** 3 ACE-Step 1.5 candidates from the `music.caption`, listened to at low volume under the narration; record why one was chosen.
-- **E11 — Character consistency:** count how many of Kaldi's 5 shots read as the same boy to 3 viewers, before and after adding a reference image (FLUX.2 klein edit).
+- **E11 — Character consistency:** count how many of Kalid's 5 shots read as the same boy to 3 viewers, before and after adding a reference image (FLUX.2 klein edit).
 
 ## E13 — Can Gemini Flash-Lite translate the narration into Amharic?
 - **Hypothesis:** a Flash-class model translates 6 short scenes into natural spoken Amharic well enough to voice.
@@ -72,3 +72,10 @@ Format: hypothesis → change → result → decision. Evidence is in `runs.json
 - **Change:** transcribed the first 8 s of each Amharic clip and of English s1 and s4 with `gemini-3.5-transcribe`.
 - **Result:** Amharic s1 spoke the instruction aloud ("Read this Amharic text as a calm, warm Ethiopian storyteller, unhurried."); 5 other Amharic scenes and the English scenes did not. So the leak is intermittent — one in six here — which is why an automatic check matters more than a one-time listen.
 - **Decision:** no instruction for Amharic; a transcript check on every new narration clip that rejects leaks (`narration.py: transcribe`, `leaked`). A native-language instruction is a possible next experiment.
+
+## E17 — Can a free Kaggle T4 turn the keyframes into real video with Wan 2.2?
+- **Hypothesis:** Wan2.2-TI2V-5B image-to-video runs on a free Kaggle T4 x2 and gives usable 2-second clips at 704 px.
+- **Change:** `kaggle/wan_clips.ipynb`: 14 keyframes plus a motion prompt per shot; first at 704 px / 49 frames / 25 steps with model offload.
+- **Result:** the model loaded in about 287 s but every shot ran out of GPU memory (see FAILURES.md); the first zip held only `timings.json`. A rewritten notebook steps down through smaller settings and falls back to sequential offload. What worked for all 14 shots: **480 px, 33 frames (1.4 s), 25 steps**, about **5.5 GPU minutes per clip, 77.0 GPU minutes in total**; 23 attempts failed before that.
+- **Decision:** keep both cuts side by side. `make film` builds the pan/zoom cut (sharper, 1024 px pictures); `make film-wan` builds the Wan cut (real motion, softer at 480 px, each 1.4 s clip played forward then backward to fill the shot). Same narration, score and subtitles, so only the picture differs.
+- **Not tested:** whether viewers prefer one cut (E9, open).

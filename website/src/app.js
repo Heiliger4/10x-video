@@ -49,7 +49,7 @@
   const ART = `<svg class="hero-art" viewBox="0 0 420 320" aria-hidden="true"><path d="M10 300C130 220 220 215 410 50" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".55"/>
     ${[[70, 262, -32], [135, 232, 28], [190, 214, -36], [248, 176, 30], [300, 142, -34], [352, 98, 28]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="38" ry="14" transform="rotate(${r} ${x} ${y})" fill="var(--accent)" opacity=".2"/>`).join('')}
     ${[[160, 262], [178, 276], [196, 258], [286, 196], [304, 210], [322, 192], [338, 172]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="var(--accent)" opacity=".85"/>`).join('')}</svg>`;
-  const state = { lang: 'en', fmt: matchMedia('(max-width: 900px)').matches ? '9x16' : '16x9', seek: null, scene: 'all', journal: 'failures' };
+  const state = { lang: 'en', fmt: matchMedia('(max-width: 900px)').matches ? '9x16' : '16x9', seek: null, scene: 'all', journal: 'failures', wanLang: 'en' };
   let D;
 
   const seg = (id, label, items, cur) =>
@@ -83,13 +83,13 @@
           <div class="caption" id="cap" aria-live="polite"></div></div>
         <div><div class="lab" style="margin-bottom:10px">Chapters</div><div class="chaps" id="chaps"></div></div>
       </div>
-      ${D.amharic_reviewed ? '' : '<p class="note">The Amharic narration is an AI translation that was corrected by hand. It still needs review by a native speaker. The Amharic film has English subtitles burned in.</p>'}
+      ${D.amharic_reviewed ? '' : '<p class="note">The Amharic narration is an AI translation that was corrected by hand. It still needs review by a native speaker. The Amharic film has Amharic subtitles burned in; English subtitles are a separate download.</p>'}
       <h2>Who it's for</h2>
       <div class="two"><div class="panel q"><div class="lab">Audience</div><p style="margin:0">${esc(D.audience)}</p></div>
       <div class="panel q"><div class="lab">What they should feel</div><p style="margin:0">${esc(D.intent)}</p></div></div>
       <h2>Credits</h2>
       <div class="credits">${[
-        ['Story', 'The traditional Ethiopian legend of Kaldi, retold by the author.'],
+        ['Story', 'The traditional Ethiopian legend of Kalid, retold by the author.'],
         ['Narration', 'Gemini text-to-speech. Amharic text translated with AI and corrected by hand.'],
         ['Images', 'FLUX.1 schnell (Apache 2.0), run on Cloudflare Workers AI and a Hugging Face Space.'],
         ['Music', 'An original score composed in code: plucked strings in the Ethiopian tizita scale.'],
@@ -122,7 +122,7 @@
     }
     function facts() {
       const src = `${root}media/film_${state.lang}_${state.fmt}.mp4`;
-      $('#facts').innerHTML = `<span class="chip">${mmss(films().duration)} min</span><span class="chip">English subtitles</span>
+      $('#facts').innerHTML = `<span class="chip">${mmss(films().duration)} min</span><span class="chip">${state.lang === 'am' ? 'Amharic' : 'English'} subtitles</span>
         <span class="chip">−14 LUFS</span><span class="chip">Made with AI</span>
         <span class="acts"><a class="btn" href="${src}" download>Download film</a>
         <a class="btn" href="${root}media/subtitles_${state.lang === 'am' ? 'amharic' : 'english'}.srt" download>Subtitles .srt</a></span>`;
@@ -212,7 +212,7 @@
     ['Music', 'Scene timings and the music brief', 'A score timed to each language', 'Composed in code: tizita scale, plucked strings, pad, hand drum',
       'No AI model and no samples, so there are no licence questions. An ACE-Step score can replace it.'],
     ['Assemble', 'Everything above', 'Final films and subtitles', 'FFmpeg only',
-      'Music is lowered under the voice, English subtitles are burned in, the AI end card is added, loudness is set to −14 LUFS.'],
+      'Music is lowered under the voice, subtitles in each film’s own language are burned in, the AI end card is added, loudness is set to −14 LUFS.'],
   ];
   function viewPipeline() {
     const ex = D.scenes[1].shots[1];
@@ -332,9 +332,65 @@
       <p class="note">Source code and all documents are public at <a href="${D.repo}" target="_blank" rel="noopener" style="color:var(--accent)">${D.repo.replace('https://', '')}</a>. Run <code class="mono">make film</code> from a clean clone to rebuild the film from storyboard.json.</p>`;
   }
 
+  // ---------- Kaggle / Wan 2.2 ----------
+  function viewWan() {
+    const W = D.wan || { available: false };
+    const kp = (n, t) => `<div class="kpi"><b data-count="${n}">0</b><span>${t}</span></div>`;
+    const films = W.available ? W.films : {};
+    const langs = Object.keys(films);
+    if (!langs.includes(state.wanLang)) state.wanLang = langs[0] || 'en';
+    const failedN = W.available ? W.attempts - W.clips.length : 0;
+    app.innerHTML = `
+      <section class="hero"><p class="kicker">Second cut · Image-to-video on a free Kaggle GPU</p>
+        <h1>Real video with Wan 2.2</h1>
+        <p class="lede">The main film moves still pictures with slow pans and zooms. This second cut gives each shot real motion: the goats actually run. It uses the same narration, score, subtitles and keyframes, so the two films can be compared shot by shot.</p></section>
+      <h2>What the Kaggle step does</h2>
+      <div class="two">
+        <div class="panel q"><div class="lab">The problem</div><p style="margin:0">Making video from a picture needs a big GPU. The free image-to-video services needed credits or ran out of daily quota, and a laptop has no GPU for it. Kaggle gives every account a free GPU for 30 hours a week.</p></div>
+        <div class="panel q"><div class="lab">The approach</div><p style="margin:0">A notebook (<code class="mono">kaggle/wan_clips.ipynb</code>) loads Wan 2.2 (5B, image-to-video) and animates each of the 14 keyframes with a short motion prompt from <code class="mono">storyboard.json</code>. The clips come back as a zip, go into <code class="mono">outputs/clips/</code>, and <code class="mono">make film-wan</code> builds the second film.</p></div>
+      </div>
+      <h2>How to reproduce it</h2>
+      <ol class="note" style="padding-left:34px;line-height:1.7">
+        <li><code class="mono">make kaggle-pack</code> collects the 14 keyframes and a <code class="mono">jobs.json</code> (shot, seed, motion prompt), with the shots where motion matters most first.</li>
+        <li>Upload that folder to Kaggle as a Dataset, import the notebook, choose GPU T4 ×2 and turn Internet on.</li>
+        <li>Run the notebook. It makes one test clip, then the rest, and writes <code class="mono">wan_clips.zip</code> with a <code class="mono">timings.json</code> (seconds, settings and GPU minutes for every attempt).</li>
+        <li>Unzip into <code class="mono">outputs/clips/</code> and run <code class="mono">make film-wan</code>. The pan/zoom film is untouched; this builds a separate one.</li>
+      </ol>
+      ${W.available ? `
+      <h2>What it cost and what went wrong</h2>
+      <div class="kpis">${kp(W.clips.length, 'clips made')}${kp(Math.round(W.gpu_minutes), 'GPU minutes for the clips')}${kp(Math.round(W.gpu_minutes / W.clips.length * 10) / 10, 'GPU minutes per clip')}${kp(failedN, 'attempts that ran out of memory first')}</div>
+      <div class="panel q" style="margin-top:14px"><p style="margin:0">A T4 GPU has 16 GB of memory. The first notebook asked for 704 px and 49 frames and every shot failed with <i>out of memory</i>. The fixed notebook steps down through smaller settings and falls back to slower, sequential offload. What worked for every shot: <b>480 px, 33 frames (1.4 s at 24 fps), 25 steps, sequential offload</b>, about 5.5 GPU minutes per clip. The ${failedN} failed attempts used ${Math.round((W.gpu_minutes_all - W.gpu_minutes) * 10) / 10} GPU minutes. Details in <a href="${root}docs/FAILURES.html" style="color:var(--accent)">Failures</a>.</p></div>
+      <p class="note">Trade-offs: a clip is 1.4 s and a shot is several seconds, so each clip plays forward and then backward to fill the time. At 480 px it is softer than the 1024 px keyframe once cropped to widescreen or vertical.</p>
+      <h2>Output · the Wan film</h2>
+      ${langs.length ? `<div class="controls-row">
+        ${seg('wlang', 'Narration language', langs.map(l => [l, l === 'am' ? '<span class="am" lang="am">አማርኛ</span> Amharic' : 'English']), state.wanLang)}
+        ${seg('wfmt', 'Format', [['9x16', 'Vertical 9:16'], ['16x9', 'Horizontal 16:9']], state.fmt)}</div>
+      <div class="film"><div><div class="stage-wrap"><div class="stage" id="wstage"><video id="wvid" controls playsinline preload="metadata"></video></div></div>
+        <div class="facts" id="wfacts"></div></div></div>` : '<p class="note">The Wan film has not been rendered into this build yet. Run <code class="mono">make film-wan</code> and rebuild the site.</p>'}
+      <h2>Output · the 14 raw clips</h2>
+      <p class="note" style="margin-top:0">Each clip as Wan 2.2 produced it, before it is cropped and looped into the film. Compare with the still keyframes under Storyboard.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">${W.clips.map(c => `
+        <figure style="margin:0" class="panel"><video src="${root}media/clips/${c.shot}.mp4" poster="${root}media/shots/${c.shot}.jpg" controls loop muted playsinline preload="none" style="width:100%;display:block;border-radius:8px;aspect-ratio:1;background:#000"></video>
+        <figcaption class="mono" style="font-size:12px;margin-top:8px;color:var(--muted)">${c.shot} · ${c.size} px · ${c.frames} frames · ${c.gpu_minutes} GPU min</figcaption></figure>`).join('')}</div>`
+      : '<p class="note">The Kaggle run has not been added to this build yet.</p>'}`;
+    if (!W.available || !langs.length) return;
+    const v = $('#wvid');
+    function wload() {
+      const a = films[state.wanLang].includes(state.fmt) ? state.fmt : films[state.wanLang][0];
+      const base = `${root}media/wan_${state.wanLang}_${a}`;
+      $('#wstage').className = 'stage ' + (a === '9x16' ? 'v' : 'h');
+      v.poster = base + '.jpg'; v.src = base + '.mp4';
+      $('#wfacts').innerHTML = `<span class="chip">Wan 2.2 clips</span><span class="chip">${state.wanLang === 'am' ? 'Amharic' : 'English'} subtitles</span><span class="chip">Made with AI</span>
+        <span class="acts"><a class="btn" href="${base}.mp4" download>Download film</a></span>`;
+    }
+    $$('#wlang button').forEach(b => b.onclick = () => { state.wanLang = b.dataset.v; $$('#wlang button').forEach(x => x.setAttribute('aria-pressed', x === b)); wload(); });
+    $$('#wfmt button').forEach(b => b.onclick = () => { state.fmt = b.dataset.v; $$('#wfmt button').forEach(x => x.setAttribute('aria-pressed', x === b)); wload(); });
+    wload();
+  }
+
   // ---------- router ----------
-  const views = { film: viewFilm, review: viewReview, storyboard: viewStoryboard, pipeline: viewPipeline, telemetry: viewTelemetry, journal: viewJournal };
-  const names = { film: 'Film', review: 'For reviewers', storyboard: 'Storyboard', pipeline: 'Pipeline', telemetry: 'Telemetry', journal: 'Journal' };
+  const views = { film: viewFilm, review: viewReview, storyboard: viewStoryboard, pipeline: viewPipeline, wan: viewWan, telemetry: viewTelemetry, journal: viewJournal };
+  const names = { film: 'Film', review: 'For reviewers', storyboard: 'Storyboard', pipeline: 'Pipeline', wan: 'Kaggle · Wan 2.2', telemetry: 'Telemetry', journal: 'Journal' };
   function route() {
     const r = views[location.hash.slice(1)] ? location.hash.slice(1) : 'film';
     $$('.rail .nav:not(.docs) a').forEach(a => a.setAttribute('aria-current', a.dataset.route === r ? 'page' : 'false'));

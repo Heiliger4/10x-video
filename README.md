@@ -2,15 +2,15 @@
 
 **By Kidus Paulos** · Heritage Short · AI-Content Generation challenge
 
-A short documentary-style film about the Ethiopian legend of Kaldi, the goat herder whose dancing goats led to coffee. The film is made by a code pipeline: one file, `storyboard.json`, drives six stages (translation, narration, keyframes, moving shots, music, assembly), and one command rebuilds the film from it.
+A short documentary-style film about the Ethiopian legend of Kalid, the goat herder whose dancing goats led to coffee. The film is made by a code pipeline: one file, `storyboard.json`, drives six stages (translation, narration, keyframes, moving shots, music, assembly), and one command rebuilds the film from it.
 
 **Live site:** https://10x-video.vercel.app (films, storyboard, pipeline, telemetry from `runs.jsonl`, journal, docs)
 
 - Two languages: **English** (the original story text word for word, [STORY.md](STORY.md)) and **Amharic** (translated by Gemini into `translations/am.json`, to be checked by a native speaker). Narration by Gemini TTS.
 - Pictures: 14 FLUX.1 schnell keyframes animated with slow pans and zooms (Ken Burns), shared by both languages
 - Music: an original score composed in code (`pipeline/score.py`: krar-like plucked strings in the Ethiopian *tizita* minor scale, a soft pad and hand drum, following the storyboard's cues), ducked under the voice. An ACE-Step 1.5 score replaces it when `outputs/music/score.flac` exists.
-- Output per language: `outputs/final/film_<lang>_16x9.mp4` and `film_<lang>_9x16.mp4` with burned-in English subtitles, −14 LUFS, AI end card; `subtitles_<lang>.srt` in the film's own language
-- Length: English 150.6 s, Amharic 117.2 s (see [DESIGN.md](DESIGN.md) for why the English runs past the 60–90 s target)
+- Output per language: `outputs/final/film_<lang>_16x9.mp4` and `film_<lang>_9x16.mp4` with burned-in subtitles in the film's own language (Amharic film: Amharic), −14 LUFS, AI end card; `subtitles_<lang>.srt` and, for Amharic, `subtitles_am_en.srt` (English)
+- Length: English 1:45, Amharic 1:57 (see [DESIGN.md](DESIGN.md) for why they run past the 60–90 s target)
 
 ## Run it
 
@@ -64,5 +64,7 @@ Nothing on the free tiers used here. A full run from an empty cache makes 9 tran
 - [x] Amharic version (translation needs a native-speaker check; set `"reviewed": true` in `translations/am.json` after)
 - [x] Background score for all versions (composed in code)
 - [ ] ACE-Step 1.5 score: `make score-ace` on the HF Space when the daily ZeroGPU quota allows, then copy the chosen candidate to `outputs/music/score.flac`
-- [ ] Image-to-video clips (Wan 2.2): `make kaggle-pack` prepares the inputs, `kaggle/wan_clips.ipynb` makes the clips on a free Kaggle GPU; unzip them into `outputs/clips/` and run `make film`. Until then shots use the pan/zoom.
-- [ ] User tests (radio cut and near-final cut), recorded in DESIGN.md
+- [x] Image-to-video clips (Wan 2.2): `make kaggle-pack` prepares the inputs, `kaggle/wan_clips.ipynb` made 14 clips on a free Kaggle GPU (77 GPU minutes, committed in `outputs/clips/`); `make film-wan` builds a second cut into `outputs/final_wan/`. `make film` still builds the pan/zoom cut.
+- [x] User test 1 (radio cut, 5 listeners) recorded in DESIGN.md
+- [ ] User test 2 (near-final cut on a phone)
+- [ ] Native-speaker review of the Amharic translation

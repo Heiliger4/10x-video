@@ -6,7 +6,7 @@
 
 | Who appears | Real person? | Consent needed? |
 |---|---|---|
-| Kaldi | No. A figure of legend; his look is invented from a text description. | No |
+| Kalid | No. A figure of legend; his look is invented from a text description. | No |
 | The monks, the coffee ceremony family, café customers | No. Generated people described only by role. | No |
 | Narrator voice | No. Gemini TTS prebuilt voice "Charon"; no voice cloning, no recording of any person. | No |
 
@@ -14,7 +14,7 @@ If a real family member is ever added (for example a relative's voice or a photo
 
 ## Historical honesty
 
-The story of Kaldi is a traditional legend, first written down centuries after the events it describes. The narration says "according to one beloved Ethiopian legend", and the end card says: *"The story of Kaldi is a traditional legend, not a verified historical account."*
+The story of Kalid is a traditional legend, first written down centuries after the events it describes. The narration says "according to one beloved Ethiopian legend", and the end card says: *"The story of Kalid is a traditional legend, not a verified historical account."*
 
 ## Licences
 

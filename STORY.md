@@ -1,5 +1,5 @@
 # THE GOAT THAT CHANGED THE WORLD
-### The Legend of Kaldi and the Discovery of Coffee
+### The Legend of Kalid and the Discovery of Coffee
 
 **Genre:** Historical folklore documentary  
 **Setting:** The Ethiopian highlands  
@@ -14,7 +14,7 @@
 
 **NARRATOR:**
 
-Long ago, in the green highlands of Ethiopia, there lived a young goat herder named Kaldi.
+Long ago, in the green highlands of Ethiopia, there lived a young goat herder named Kalid.
 
 Every day, he took his goats into the hills to graze, watching over them as they wandered through the forests.
 
@@ -31,16 +31,16 @@ After eating them, they became unusually energetic.
 
 They jumped, ran and danced around the hills, seemingly forgetting their usual tiredness.
 
-Kaldi watched in amazement.
+Kalid watched in amazement.
 
 What could possibly be making his goats behave this way?
 
 ### SCENE 3 — KALDI'S DISCOVERY
-*Visual: Kaldi approaches the tree, examines the red cherries, picks a few and cautiously tastes them.*
+*Visual: Kalid approaches the tree, examines the red cherries, picks a few and cautiously tastes them.*
 
 **NARRATOR:**
 
-Driven by curiosity, Kaldi decided to investigate.
+Driven by curiosity, Kalid decided to investigate.
 
 He picked some of the mysterious berries and tasted them himself.
 
@@ -49,11 +49,11 @@ Soon, he too experienced their stimulating effect.
 He had stumbled upon something extraordinary.
 
 ### SCENE 4 — THE MONASTERY
-*Visual: Kaldi carries the berries to a nearby monastery. Monks examine them. One version of the legend shows the berries being thrown into a fire, releasing a wonderful aroma.*
+*Visual: Kalid carries the berries to a nearby monastery. Monks examine them. One version of the legend shows the berries being thrown into a fire, releasing a wonderful aroma.*
 
 **NARRATOR:**
 
-Excited by what he had discovered, Kaldi shared the berries with the monks at a nearby monastery.
+Excited by what he had discovered, Kalid shared the berries with the monks at a nearby monastery.
 
 At first, they were uncertain about this strange fruit.
 
@@ -87,4 +87,4 @@ ETHIOPIA — THE HOME OF COFFEE.
 
 *Some discoveries change history. Others change the way the world wakes up.*
 
-**End card:** AI-assisted historical storytelling. The story of Kaldi is a traditional legend, not a verified historical account.
+**End card:** AI-assisted historical storytelling. The story of Kalid is a traditional legend, not a verified historical account.

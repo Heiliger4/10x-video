@@ -25,6 +25,7 @@
     "voice_name": "Charon",
     "style": "Read as a calm, warm documentary narrator, unhurried: ",
     "style_by_lang": {
+      "en": "",
       "am": ""
     }
   },
@@ -32,7 +33,7 @@
     {
       "id": "s1",
       "title": "A quiet morning in Ethiopia",
-      "narration": "Long ago, in the green highlands of Ethiopia, there lived a young goat herder named Kaldi. Every day, he took his goats into the hills to graze, watching over them as they wandered through the forests. But one day, something unusual happened.",
+      "narration": "Long ago, in the green highlands of Ethiopia, there lived a young goat herder named Kalid. Every day, he took his goats into the hills to graze, watching over them as they wandered through the forests. But one day, something unusual happened.",
       "shots": [
         {
           "id": "s1_1",
@@ -59,7 +60,7 @@
     {
       "id": "s2",
       "title": "The unusual goats",
-      "narration": "His goats had discovered a small tree covered in bright red berries. After eating them, they became unusually energetic. They jumped, ran and danced around the hills, seemingly forgetting their usual tiredness. Kaldi watched in amazement. What could possibly be making his goats behave this way?",
+      "narration": "His goats had discovered a small tree covered in bright red berries. After eating them, they became unusually energetic. They jumped, ran and danced around the hills, seemingly forgetting their usual tiredness. Kalid watched in amazement. What could possibly be making his goats behave this way?",
       "shots": [
         {
           "id": "s2_1",
@@ -96,7 +97,7 @@
     {
       "id": "s3",
       "title": "Kaldi's discovery",
-      "narration": "Driven by curiosity, Kaldi decided to investigate. He picked some of the mysterious berries and tasted them himself. Soon, he too experienced their stimulating effect. He had stumbled upon something extraordinary.",
+      "narration": "Driven by curiosity, Kalid decided to investigate. He picked some of the mysterious berries and tasted them himself. Soon, he too experienced their stimulating effect. He had stumbled upon something extraordinary.",
       "shots": [
         {
           "id": "s3_1",
@@ -123,7 +124,7 @@
     {
       "id": "s4",
       "title": "The monastery",
-      "narration": "Excited by what he had discovered, Kaldi shared the berries with the monks at a nearby monastery. At first, they were uncertain about this strange fruit. But when the berries were roasted, their rich aroma filled the air. The monks prepared a drink from them and discovered that it helped them stay awake during long hours of prayer.",
+      "narration": "Excited by what he had discovered, Kalid shared the berries with the monks at a nearby monastery. At first, they were uncertain about this strange fruit. But when the berries were roasted, their rich aroma filled the air. The monks prepared a drink from them and discovered that it helped them stay awake during long hours of prayer.",
       "shots": [
         {
           "id": "s4_1",
@@ -239,7 +240,7 @@
   "end_card": {
     "title": "ETHIOPIA — THE HOME OF COFFEE",
     "tagline": "Some discoveries change history. Others change the way the world wakes up.",
-    "disclaimer": "AI-assisted historical storytelling. Made with AI. The story of Kaldi is a traditional legend, not a verified historical account.",
+    "disclaimer": "AI-assisted historical storytelling. Made with AI. The story of Kalid is a traditional legend, not a verified historical account.",
     "duration_s": 5
   }
 }

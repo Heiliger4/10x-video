@@ -44,8 +44,8 @@ Each entry: what broke, what I tried, what fixed it (or the workaround). Evidenc
 - **Broke:** Workers AI returned `AiError: Bad input ... '/seed' not allowed` (code 5006).
 - **Fix:** dropped `seed` from the Cloudflare call. Shots made there are not seed-reproducible; reproducibility comes from the hash-keyed cache in `outputs/keyframes/cache/` instead. Shots s1_2 and s4_1–s6_2 come from Cloudflare, s1_1 and s2_1–s3_2 from the HF Space (both FLUX.1 schnell).
 
-## 2026-11-25 — s1_2 cut off Kaldi's head in the 16:9 crop
-- **Broke:** the square keyframe framed Kaldi tall in the frame; the centre 16:9 crop removed his head.
+## 2026-11-25 — s1_2 cut off Kalid's head in the 16:9 crop
+- **Broke:** the square keyframe framed Kalid tall in the frame; the centre 16:9 crop removed his head.
 - **Fix:** rewrote the prompt as a wide shot with "whole head and face visible and plenty of space above". The new frame fits both crops.
 
 ## 2026-11-25 — ACE-Step 1.5 Space: ZeroGPU limit, so no AI score today

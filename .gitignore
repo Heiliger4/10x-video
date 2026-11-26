@@ -21,7 +21,8 @@ outputs/shots/
 outputs/final/
 outputs/smoke/
 outputs/kaggle/
-outputs/clips/
+outputs/final_wan/
+outputs/shots_wan/
 outputs/keyframes/*.png
 outputs/narration/*/*.wav
 !outputs/narration/cache/*.wav

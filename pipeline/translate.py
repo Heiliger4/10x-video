@@ -22,7 +22,7 @@ FOREIGN = {"am": re.compile(r"[\u0590-\u05FF\u0600-\u06FF\u0900-\u097F\u0400-\u0
 PROMPT = """Translate this narration for a short documentary into natural spoken {name}.
 It will be read aloud by a text-to-speech narrator to Ethiopian families, so write the way a warm
 storyteller speaks, not word-for-word. Keep the meaning and every story beat. Keep it about the same
-length. Write the herder's name as ካልዲ (Kaldi). Return only the translation, no notes.
+length. Write the herder's name as ካሊድ (Kalid). Return only the translation, no notes.
 
 {text}"""
 

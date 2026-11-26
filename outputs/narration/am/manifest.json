@@ -4,15 +4,15 @@
     "wav": "am/s1.wav",
     "kind": "tts",
     "model": "gemini-3.8-flash-lite-tts",
-    "duration_s": 19.4,
+    "duration_s": 18.7,
     "pause_after_s": 0.6
   },
   {
     "scene": "s2",
     "wav": "am/s2.wav",
     "kind": "tts",
-    "model": "gemini-3.1-flash-tts-preview",
-    "duration_s": 22.76,
+    "model": "gemini-3.8-flash-lite-tts",
+    "duration_s": 20.48,
     "pause_after_s": 0.6
   },
   {
@@ -20,7 +20,7 @@
     "wav": "am/s3.wav",
     "kind": "tts",
     "model": "gemini-3.8-flash-lite-tts",
-    "duration_s": 14.04,
+    "duration_s": 15.28,
     "pause_after_s": 0.6
   },
   {
@@ -28,7 +28,7 @@
     "wav": "am/s4.wav",
     "kind": "tts",
     "model": "gemini-3.8-flash-lite-tts",
-    "duration_s": 17.6,
+    "duration_s": 19.32,
     "pause_after_s": 0.6
   },
   {

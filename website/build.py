@@ -67,6 +67,43 @@ def encode(job):
     return dst.name, f"{dst.stat().st_size / 1e6:.1f} MB"
 
 
+def wan_data():
+    """The Kaggle / Wan 2.2 section: encode the Wan films (if built), copy the raw clips, summarise timings.json."""
+    clips = OUTPUTS / "clips"
+    if not (clips / "timings.json").exists():
+        return {"available": False}
+    t = json.loads((clips / "timings.json").read_text())
+    ok = {x["shot"]: x for x in t if x["status"] == "ok"}
+    failed = collections.Counter(x["status"] for x in t if x["status"] != "ok")
+    (MEDIA / "clips").mkdir(parents=True, exist_ok=True)
+    for shot in ok:
+        shutil.copyfile(clips / f"{shot}.mp4", MEDIA / "clips" / f"{shot}.mp4")
+    films, jobs = {}, []
+    for lang, aspect, size in FILMS:
+        src = OUTPUTS / "final_wan" / f"film_{lang}_{aspect}.mp4"
+        if src.exists():
+            jobs.append((lang, aspect, size, src))
+
+    def enc(j):
+        lang, aspect, size, src = j
+        dst = MEDIA / f"wan_{lang}_{aspect}.mp4"
+        if not (dst.exists() and dst.stat().st_mtime > src.stat().st_mtime):
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", f"scale={size}", "-c:v", "libx264", "-preset",
+                 "veryfast", "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(dst)])
+            run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "4", "-i", str(src), "-frames:v", "1", "-vf", f"scale={size}",
+                 "-q:v", "4", str(dst.with_suffix(".jpg"))])
+        return lang, aspect
+
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        for lang, aspect in ex.map(enc, jobs):
+            films.setdefault(lang, []).append(aspect)
+    first = next(iter(ok.values()))
+    return {"available": True, "films": films, "model": first["model"],
+            "clips": [{k: x[k] for k in ("shot", "seconds", "gpu_minutes", "size", "frames", "steps", "offload")} for x in ok.values()],
+            "gpu_minutes": round(sum(x["gpu_minutes"] for x in ok.values()), 1),
+            "gpu_minutes_all": round(sum(x["gpu_minutes"] for x in t), 1), "attempts": len(t), "failed": dict(failed)}
+
+
 def short(msg):
     for needle, label in FAIL_LABELS:
         if needle.lower() in msg.lower():
@@ -152,7 +189,7 @@ def build_data(sb):
             "end_card": sb["end_card"], "amharic_reviewed": tr.get("reviewed", False),
             "author": AUTHOR, "repo": REPO, "links": {k: v for k, v in json.loads((WEB / "links.json").read_text()).items() if not k.startswith("_")}, "stats": log_stats(),
             "journal": {"failures": journal("FAILURES", "failure"), "experiments": journal("EXPERIMENTS", "experiment")},
-            "docs": [{"name": n, "title": t} for n, t in DOCS if n != "STORY"], "diagram": diagram.html_block()}
+            "wan": wan_data(), "docs": [{"name": n, "title": t} for n, t in DOCS if n != "STORY"], "diagram": diagram.html_block()}
 
 
 MARK = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" '
@@ -163,12 +200,12 @@ MARK = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rec
 SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="An AI-assisted short film about the Ethiopian legend of Kaldi and the discovery of coffee, built by a reproducible pipeline.">
+<meta name="description" content="An AI-assisted short film about the Ethiopian legend of Kalid and the discovery of coffee, built by a reproducible pipeline.">
 <meta name="theme-color" content="#0a1322">
 <meta name="author" content="Kidus Paulos">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cellipse cx='16' cy='17' rx='7' ry='9' fill='none' stroke='white' stroke-width='2.4' transform='rotate(25 16 17)'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Goat That Changed the World">
-<meta property="og:title" content="{title}"><meta property="og:description" content="A film by Kidus Paulos: the Ethiopian legend of Kaldi and the discovery of coffee, in English and Amharic. AI-assisted, built by a reproducible pipeline.">
+<meta property="og:title" content="{title}"><meta property="og:description" content="A film by Kidus Paulos: the Ethiopian legend of Kalid and the discovery of coffee, in English and Amharic. AI-assisted, built by a reproducible pipeline.">
 <meta property="og:image" content="{site}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}/assets/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,10 +221,10 @@ SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 {credit}
 <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></aside>
 <main id="app" tabindex="-1">{body}</main></div>
-<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kaldi is a traditional legend, not a verified historical account.<span class="foot-note">Independent submission to the 10 Academy AI-Content Generation challenge. This is not an official 10 Academy website; the 10 Academy name and logo belong to their owners.</span></footer>
+<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kalid is a traditional legend, not a verified historical account.<span class="foot-note">Independent submission to the 10 Academy AI-Content Generation challenge. This is not an official 10 Academy website; the 10 Academy name and logo belong to their owners.</span></footer>
 {script}</body></html>"""
 
-ROUTES = [("film", "Film"), ("review", "For reviewers"), ("storyboard", "Storyboard"), ("pipeline", "Pipeline"), ("telemetry", "Telemetry"), ("journal", "Journal")]
+ROUTES = [("film", "Film"), ("review", "For reviewers"), ("storyboard", "Storyboard"), ("pipeline", "Pipeline"), ("wan", "Kaggle · Wan 2.2"), ("telemetry", "Telemetry"), ("journal", "Journal")]
 
 
 def page(title, body, prefix, active, script):
@@ -252,7 +289,7 @@ def main():
     for k, code in (("english", "en"), ("amharic", "am")):
         shutil.copyfile(OUTPUTS / "final" / f"subtitles_{code}.srt", MEDIA / f"subtitles_{k}.srt")
     (SITE / "README.md").write_text("---\ntitle: The Goat That Changed the World\nemoji: ☕\ncolorFrom: red\ncolorTo: yellow\n"
-                                    "sdk: static\npinned: false\n---\n\nAI-assisted short film about the legend of Kaldi.\n")
+                                    "sdk: static\npinned: false\n---\n\nAI-assisted short film about the legend of Kalid.\n")
     (SITE / "vercel.json").write_text(json.dumps({"headers": [{"source": "/media/(.*)", "headers": [
         {"key": "Cache-Control", "value": "public, max-age=86400"}]}]}, indent=1))
     size = sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file()) / 1e6

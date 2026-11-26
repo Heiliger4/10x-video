@@ -36,16 +36,34 @@ A rerun with nothing changed makes **0 model calls** (all cache hits) and only r
 
 ## List-price equivalent
 
-What the same run would cost on paid tiers. **Prices still need checking against each provider's pricing page on the day; fill the "unit price" column from there, not from memory.**
+What the same run would cost on paid tiers, looked up on 26 Nov 2026 from the providers' own pricing pages. Prices change; the pages are the source, not this table.
 
-| Item | Usage in one run | Unit price (to verify) | Cost |
+| Item | Usage in one run | Unit price | Cost |
 |---|---|---|---|
-| Gemini 3.8 Flash TTS | ~380 input tokens, ~3,540 audio output tokens (from `usageMetadata`) | per 1M audio output tokens: _TODO_ | _TODO_ |
-| FLUX.1 schnell (Cloudflare Workers AI paid / fal) | 14 images at 1024² | per image / per megapixel: _TODO_ | _TODO_ |
-| Frontier alternative: Nano Banana images | 14 images | per image: _TODO_ | _TODO_ |
-| Frontier alternative: Omni Flash video | 14 × ~10 s clips | per second: _TODO_ | _TODO_ |
+| Gemini 3.8 Flash TTS (standard) | ~3,540 audio output tokens per language (6 scenes) | $9.00 per 1M audio output tokens until 31 Dec 2026, then $18.00 (Flash-Lite TTS: $6.00, then $12.00) | about $0.03 per language (Flash-Lite: $0.02) |
+| FLUX.1 schnell on Cloudflare Workers AI | 14 images at 1024 x 1024, 4 steps | $0.0000528 per 512 px tile and $0.0001056 per step ($0.011 per 1,000 neurons). The docs do not say whether tiles and steps add; I computed both ways. | about $0.0002 to $0.0006 per image, so $0.003 to $0.009 for 14 |
+| Frontier alternative: Nano Banana images | 14 images at 1K | $0.0336 per 1K image (Nano Banana 2.1, standard); another snapshot of the same page shows $0.067 | about $0.47 to $0.94 for 14 |
+| Frontier alternative: video model (for example Veo) | 14 clips of about 8 s | I did not find a current official per-second price; a forum post from 2025 quoted about $1.20 per 8 s clip for Veo 3 Fast, which is unverified | not confirmed: check the Veo pricing page before quoting a number |
+| Wan 2.2 on Kaggle | 77.0 GPU minutes | free (Kaggle, 30 GPU hours a week) | $0 |
+
+Sources: [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+## Wan 2.2 on Kaggle (measured 2026-11-26, from `outputs/clips/timings.json`)
+
+| Item | Value |
+|---|---|
+| Model | Wan-AI/Wan2.2-TI2V-5B-Diffusers, fp16, Kaggle T4 x2, sequential CPU offload |
+| Clips made | 14 (one per shot) |
+| Settings that worked for every shot | 480 px square, 33 frames (1.4 s at 24 fps), 25 steps |
+| Time per clip | about 327 s, **5.5 GPU minutes** |
+| GPU minutes for the 14 clips | **77.0** |
+| Attempts that ran out of memory first | 23 (the first notebook at 704 px / 49 frames, then 480 px with model offload) |
+| Model download and load | about 287 s |
+| Money | $0 (Kaggle free tier, 30 GPU hours a week) |
+
+Local CPU time for the final rebuild of both cuts (both languages, both aspect ratios): about 29 minutes wall clock (10:34 to 11:03 on 26 Nov), including re-narration.
 
 ## Not yet measured
 
-- Wan 2.2 TI2V-5B on Kaggle T4: GPU minutes per 5 s clip at 480p and 720p.
-- ACE-Step 1.5 on Kaggle: seconds per candidate score.
+- ACE-Step 1.5 on Kaggle: seconds per candidate score (the AI score was not made; the score is composed in code).
+- Wan 2.2 at 720 px: it did not fit in a T4's memory in this setup.
