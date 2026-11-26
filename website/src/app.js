@@ -46,9 +46,9 @@
   function bars(scope = app) {
     $$('.bar i[data-w]', scope).forEach(i => { i.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = i.dataset.w; })); });
   }
-  const ART = `<svg class="hero-art" viewBox="0 0 420 320" aria-hidden="true"><path d="M10 300C130 220 220 215 410 50" fill="none" stroke="var(--green)" stroke-width="3" opacity=".55"/>
-    ${[[70, 262, -32], [135, 232, 28], [190, 214, -36], [248, 176, 30], [300, 142, -34], [352, 98, 28]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="38" ry="14" transform="rotate(${r} ${x} ${y})" fill="var(--green)" opacity=".28"/>`).join('')}
-    ${[[160, 262], [178, 276], [196, 258], [286, 196], [304, 210], [322, 192], [338, 172]].map(([x, y]) => `<g><circle cx="${x}" cy="${y}" r="13" fill="var(--accent)" opacity=".85"/><circle cx="${x - 4}" cy="${y - 4}" r="3.5" fill="#fff" opacity=".4"/></g>`).join('')}</svg>`;
+  const ART = `<svg class="hero-art" viewBox="0 0 420 320" aria-hidden="true"><path d="M10 300C130 220 220 215 410 50" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".55"/>
+    ${[[70, 262, -32], [135, 232, 28], [190, 214, -36], [248, 176, 30], [300, 142, -34], [352, 98, 28]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="38" ry="14" transform="rotate(${r} ${x} ${y})" fill="var(--accent)" opacity=".2"/>`).join('')}
+    ${[[160, 262], [178, 276], [196, 258], [286, 196], [304, 210], [322, 192], [338, 172]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="var(--accent)" opacity=".85"/>`).join('')}</svg>`;
   const state = { lang: 'en', fmt: matchMedia('(max-width: 900px)').matches ? '9x16' : '16x9', seek: null, scene: 'all', journal: 'failures' };
   let D;
 
