@@ -12,6 +12,8 @@ A short documentary-style film about the Ethiopian legend of Kalid, the goat her
 - Output per language: `outputs/final/film_<lang>_16x9.mp4` and `film_<lang>_9x16.mp4` with burned-in subtitles in the film's own language (Amharic film: Amharic), −14 LUFS, AI end card; `subtitles_<lang>.srt` and, for Amharic, `subtitles_am_en.srt` (English)
 - Length: English 1:45, Amharic 1:49 (see [DESIGN.md](DESIGN.md) for why they run past the 60–90 s target)
 
+![The whole pipeline](pipeline_diagram.png)
+
 ## Run it
 
 Needs Linux or macOS with `ffmpeg` (with libass), `make`, and [`uv`](https://docs.astral.sh/uv/).

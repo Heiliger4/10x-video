@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1765" width="2600" height="1765" font-family="DejaVu Sans, Noto Sans, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="2600" height="1765" fill="#ffffff"/>
+<text x="60" y="72" font-size="42" font-weight="700" fill="#0f172a">The Goat That Changed the World: how the whole pipeline works</text>
+<text x="60" y="108" font-size="22" fill="#475569">Read it top to bottom: phase 1 builds the whole film; phase 2, added last, upgrades the pictures to real video on a free Kaggle GPU.</text>
+<rect x="1640" y="30" width="24" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="1672" y="48" font-size="16" fill="#0f172a">AI model</text>
+<rect x="1825" y="30" width="24" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="1857" y="48" font-size="16" fill="#0f172a">Plain code</text>
+<rect x="2010" y="30" width="24" height="24" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="2042" y="48" font-size="16" fill="#0f172a">Kaggle GPU</text>
+<rect x="2195" y="30" width="24" height="24" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/><text x="2227" y="48" font-size="16" fill="#0f172a">File / data</text>
+<rect x="2380" y="30" width="24" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="2412" y="48" font-size="16" fill="#0f172a">Written by me</text>
+<rect x="40" y="130" width="2520" height="1120" rx="22" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>
+<text x="70" y="170" font-size="28" font-weight="800" fill="#1d4ed8">PHASE 1 · THE MAIN PIPELINE</text>
+<text x="70" y="200" font-size="19" fill="#475569">Everything except real video. Output: Cut 1, with pictures moved by pan and zoom.</text>
+<rect x="60" y="230" width="330" height="140" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="78" y="269" font-size="25" font-weight="700" fill="#0f172a">Story</text>
+<rect x="337.0" y="242" width="41.0" height="30" rx="15" fill="#d97706"/><text x="357.5" y="263" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">me</text>
+<text x="78" y="307" font-size="19" fill="#0f172a" xml:space="preserve">STORY.md: 253 words, 6</text>
+<text x="78" y="333" font-size="19" fill="#0f172a" xml:space="preserve">scenes.</text>
+<text x="78" y="359" font-size="19" fill="#0f172a" xml:space="preserve">The legend of Kalid.</text>
+<rect x="60" y="420" width="330" height="250" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="78" y="459" font-size="25" font-weight="700" fill="#0f172a">storyboard.json</text>
+<rect x="337.0" y="432" width="41.0" height="30" rx="15" fill="#d97706"/><text x="357.5" y="453" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">me</text>
+<text x="78" y="497" font-size="19" fill="#0f172a" xml:space="preserve">THE CONTRACT, the only file</text>
+<text x="78" y="523" font-size="19" fill="#0f172a" xml:space="preserve">I edit:</text>
+<text x="78" y="549" font-size="19" fill="#0f172a" xml:space="preserve">• 6 scenes and narration</text>
+<text x="78" y="575" font-size="19" fill="#0f172a" xml:space="preserve">• 14 shots: prompt, seed,</text>
+<text x="78" y="601" font-size="19" fill="#0f172a" xml:space="preserve">  motion, reason</text>
+<text x="78" y="627" font-size="19" fill="#0f172a" xml:space="preserve">• voice, music brief, end</text>
+<text x="78" y="653" font-size="19" fill="#0f172a" xml:space="preserve">  card</text>
+<rect x="60" y="740" width="330" height="150" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="78" y="779" font-size="25" font-weight="700" fill="#0f172a">Schema check</text>
+<rect x="316.0" y="752" width="62.0" height="30" rx="15" fill="#16a34a"/><text x="347.0" y="773" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">code</text>
+<text x="78" y="817" font-size="19" fill="#0f172a" xml:space="preserve">Runs before every stage. A</text>
+<text x="78" y="843" font-size="19" fill="#0f172a" xml:space="preserve">typo stops the run before</text>
+<text x="78" y="869" font-size="19" fill="#0f172a" xml:space="preserve">any AI is called.</text>
+<path d="M 225,370 L 225,420" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 225,670 L 225,740" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 390,815 L 430,815" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M430,330 L430,1130" stroke="#334155" stroke-width="3" fill="none"/>
+<text x="418" y="740" font-size="16" fill="#475569" text-anchor="middle" transform="rotate(-90 418 740)" font-style="italic">validated storyboard</text>
+<path d="M 430,330 L 470,330" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 430,600 L 470,600" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 430,880 L 470,880" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 430,1130 L 470,1130" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="470" y="230" width="520" height="195" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="488" y="269" font-size="25" font-weight="700" fill="#0f172a">1  Translate</text>
+<rect x="937.0" y="242" width="41.0" height="30" rx="15" fill="#2563eb"/><text x="957.5" y="263" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">AI</text>
+<text x="488" y="307" font-size="19" fill="#0f172a" xml:space="preserve">Gemini 3.5 Flash-Lite, English to Amharic</text>
+<text x="488" y="333" font-size="19" fill="#b91c1c" xml:space="preserve">• limit: 3.8 Flash gave 503s and a 983 s</text>
+<text x="488" y="359" font-size="19" fill="#b91c1c" xml:space="preserve">  hang; 3.5 Flash capped at 20 a day</text>
+<text x="488" y="385" font-size="19" fill="#0f172a" xml:space="preserve">• wrong scripts fixed by hand, then reviewed</text>
+<text x="488" y="411" font-size="19" fill="#0f172a" xml:space="preserve">  by a native speaker</text>
+<rect x="470" y="455" width="520" height="300" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="488" y="494" font-size="25" font-weight="700" fill="#0f172a">2  Narration</text>
+<rect x="937.0" y="467" width="41.0" height="30" rx="15" fill="#2563eb"/><text x="957.5" y="488" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">AI</text>
+<text x="488" y="532" font-size="19" fill="#0f172a" xml:space="preserve">One clip per scene, per language</text>
+<text x="488" y="558" font-size="19" fill="#0f172a" xml:space="preserve">• English: Gemini TTS, voice Charon</text>
+<text x="488" y="584" font-size="19" fill="#0f172a" xml:space="preserve">• Amharic: Microsoft Ameha (edge-tts), text</text>
+<text x="488" y="610" font-size="19" fill="#0f172a" xml:space="preserve">  from am.json</text>
+<text x="488" y="636" font-size="19" fill="#b91c1c" xml:space="preserve">• limit: Gemini TTS is about 10 calls a day</text>
+<text x="488" y="662" font-size="19" fill="#b91c1c" xml:space="preserve">  per model, so 4 models in a fallback list</text>
+<text x="488" y="688" font-size="19" fill="#0f172a" xml:space="preserve">• every clip is transcribed and rejected if</text>
+<text x="488" y="714" font-size="19" fill="#0f172a" xml:space="preserve">  the voice spoke my instruction</text>
+<rect x="470" y="785" width="520" height="230" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="488" y="824" font-size="25" font-weight="700" fill="#0f172a">3  Keyframes</text>
+<rect x="937.0" y="797" width="41.0" height="30" rx="15" fill="#2563eb"/><text x="957.5" y="818" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">AI</text>
+<text x="488" y="862" font-size="19" fill="#0f172a" xml:space="preserve">FLUX.1 schnell, 1024 x 1024, 14 pictures</text>
+<text x="488" y="888" font-size="19" fill="#0f172a" xml:space="preserve">• Cloudflare Workers AI (8), then Hugging</text>
+<text x="488" y="914" font-size="19" fill="#0f172a" xml:space="preserve">  Face Space (6), then placeholder</text>
+<text x="488" y="940" font-size="19" fill="#b91c1c" xml:space="preserve">• limit: Gemini images had zero quota; HF</text>
+<text x="488" y="966" font-size="19" fill="#b91c1c" xml:space="preserve">  token 403, then FLUX removed (410); ZeroGPU</text>
+<text x="488" y="992" font-size="19" fill="#b91c1c" xml:space="preserve">  ran out after 7</text>
+<rect x="470" y="1045" width="520" height="195" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="488" y="1084" font-size="25" font-weight="700" fill="#0f172a">4  Music</text>
+<rect x="916.0" y="1057" width="62.0" height="30" rx="15" fill="#16a34a"/><text x="947.0" y="1078" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">code</text>
+<text x="488" y="1122" font-size="19" fill="#0f172a" xml:space="preserve">Composed in code (pipeline/score.py)</text>
+<text x="488" y="1148" font-size="19" fill="#0f172a" xml:space="preserve">• krar-like strings, tizita D minor, pad,</text>
+<text x="488" y="1174" font-size="19" fill="#0f172a" xml:space="preserve">  hand drum; timed per language</text>
+<text x="488" y="1200" font-size="19" fill="#b91c1c" xml:space="preserve">• limit: Lyria zero quota; ACE-Step ZeroGPU</text>
+<text x="488" y="1226" font-size="19" fill="#b91c1c" xml:space="preserve">  limit</text>
+<rect x="1090" y="280" width="330" height="100" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="1108" y="316" font-size="22" font-weight="700" fill="#0f172a">translations/am.json</text>
+<text x="1108" y="353" font-size="18" fill="#0f172a" xml:space="preserve">text + hash of the English</text>
+<path d="M 990,330 L 1090,330" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="1090" y="525" width="330" height="150" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="1108" y="561" font-size="22" font-weight="700" fill="#0f172a">narration/&lt;lang&gt;/*.wav</text>
+<text x="1108" y="598" font-size="18" fill="#0f172a" xml:space="preserve">+ manifest: the length of</text>
+<text x="1108" y="623" font-size="18" fill="#0f172a" xml:space="preserve">each</text>
+<text x="1108" y="648" font-size="18" fill="#0f172a" xml:space="preserve">clip sets all the timing</text>
+<path d="M 990,600 L 1090,600" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="1090" y="830" width="330" height="100" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="1108" y="866" font-size="22" font-weight="700" fill="#0f172a">keyframes/s*_*.png</text>
+<text x="1108" y="903" font-size="18" fill="#0f172a" xml:space="preserve">14 pictures, 1024 px</text>
+<path d="M 990,880 L 1090,880" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="1090" y="1085" width="330" height="90" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="1108" y="1121" font-size="22" font-weight="700" fill="#0f172a">music/&lt;lang&gt;/bed.wav</text>
+<text x="1108" y="1158" font-size="18" fill="#0f172a" xml:space="preserve">score timed per language</text>
+<path d="M 990,1130 L 1090,1130" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="1520" y="500" width="520" height="330" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="1538" y="539" font-size="25" font-weight="700" fill="#0f172a">5  Shots (Cut 1)</text>
+<rect x="1966.0" y="512" width="62.0" height="30" rx="15" fill="#16a34a"/><text x="1997.0" y="533" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">code</text>
+<text x="1538" y="577" font-size="19" fill="#0f172a" xml:space="preserve">FFmpeg zoompan: slow push, pull or pan over</text>
+<text x="1538" y="603" font-size="19" fill="#0f172a" xml:space="preserve">each picture. No AI, always works, 1024 px</text>
+<text x="1538" y="629" font-size="19" fill="#0f172a" xml:space="preserve">sharp.</text>
+<text x="1538" y="655" font-size="19" fill="#0f172a" xml:space="preserve">Timing: scene = voice length + 0.6 s, split</text>
+<text x="1538" y="681" font-size="19" fill="#0f172a" xml:space="preserve">between its shots by weight, whole frames at</text>
+<text x="1538" y="707" font-size="19" fill="#0f172a" xml:space="preserve">24 fps.</text>
+<text x="1538" y="733" font-size="19" fill="#0f172a" xml:space="preserve">14 shots x 2 aspects x 2 languages.</text>
+<path d="M 1420,600 L 1520,600" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<text x="1470" y="582" font-size="16" fill="#475569" text-anchor="middle" font-style="italic">lengths</text>
+<path d="M 1420,880 L 1470,880 L 1470,780 L 1520,780" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="2120" y="420" width="420" height="360" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="2138" y="459" font-size="25" font-weight="700" fill="#0f172a">6  Assemble</text>
+<rect x="2466.0" y="432" width="62.0" height="30" rx="15" fill="#16a34a"/><text x="2497.0" y="453" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">code</text>
+<text x="2138" y="497" font-size="19" fill="#0f172a" xml:space="preserve">FFmpeg only</text>
+<text x="2138" y="523" font-size="19" fill="#0f172a" xml:space="preserve">• join shots, voice and music</text>
+<text x="2138" y="549" font-size="19" fill="#0f172a" xml:space="preserve">• duck music under the voice</text>
+<text x="2138" y="575" font-size="19" fill="#0f172a" xml:space="preserve">• burn subtitles in the film's</text>
+<text x="2138" y="601" font-size="19" fill="#0f172a" xml:space="preserve">  language</text>
+<text x="2138" y="627" font-size="19" fill="#0f172a" xml:space="preserve">• 5 s end card with AI disclaimer</text>
+<text x="2138" y="653" font-size="19" fill="#0f172a" xml:space="preserve">• loudness to -14 LUFS</text>
+<path d="M 2040,640 L 2120,640" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 1400,525 L 1400,395 L 2330,395 L 2330,420" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah)"/>
+<text x="1860" y="383" font-size="16" fill="#475569" text-anchor="middle" font-style="italic">voice (clips and timing)</text>
+<path d="M 1420,1130 L 2080,1130 L 2080,740 L 2120,740" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah)"/>
+<text x="1750" y="1118" font-size="16" fill="#475569" text-anchor="middle" font-style="italic">music</text>
+<rect x="2120" y="860" width="420" height="170" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="2138" y="899" font-size="25" font-weight="700" fill="#0f172a">Films, Cut 1</text>
+<text x="2138" y="937" font-size="19" fill="#0f172a" xml:space="preserve">pan_zoom/: EN 1:45, AM 1:49</text>
+<text x="2138" y="963" font-size="19" fill="#0f172a" xml:space="preserve">• vertical 9:16 and horizontal 16:9</text>
+<text x="2138" y="989" font-size="19" fill="#0f172a" xml:space="preserve">• subtitles .srt</text>
+<path d="M 2330,780 L 2330,860" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="2120" y="1060" width="420" height="160" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="2138" y="1099" font-size="25" font-weight="700" fill="#0f172a">Website and GitHub</text>
+<rect x="2466.0" y="1072" width="62.0" height="30" rx="15" fill="#16a34a"/><text x="2497.0" y="1093" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">code</text>
+<text x="2138" y="1137" font-size="19" fill="#0f172a" xml:space="preserve">make site, then Vercel; code and</text>
+<text x="2138" y="1163" font-size="19" fill="#0f172a" xml:space="preserve">docs on GitHub; telemetry from</text>
+<text x="2138" y="1189" font-size="19" fill="#0f172a" xml:space="preserve">runs.jsonl</text>
+<path d="M 2330,1030 L 2330,1060" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="40" y="1290" width="2520" height="350" rx="22" fill="#faf5ff" stroke="#6d28d9" stroke-width="3"/>
+<text x="340" y="1330" font-size="28" font-weight="800" fill="#6d28d9">PHASE 2 · ADDED LAST: REAL VIDEO WITH KAGGLE</text>
+<text x="340" y="1360" font-size="19" fill="#475569">Free T4 x2 GPU, 30 hours a week. Same voice, music and subtitles as phase 1; only the pictures change.</text>
+<path d="M 1420,905 L 1470,905 L 1470,1270 L 100,1270 L 100,1380" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah)"/>
+<text x="800" y="1262" font-size="16" fill="#475569" text-anchor="middle" font-style="italic">the 14 keyframes from phase 1</text>
+<circle cx="90" cy="1362" r="0" fill="none"/>
+<rect x="70" y="1400" width="240" height="215" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="88" y="1435" font-size="21" font-weight="700" fill="#0f172a">Keyframes</text>
+<text x="88" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">14 pictures from</text>
+<text x="88" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">phase 1</text>
+<circle cx="370" cy="1362" r="0" fill="none"/>
+<rect x="350" y="1400" width="240" height="215" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="368" y="1435" font-size="21" font-weight="700" fill="#0f172a">make kaggle-pack</text>
+<text x="368" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">14 PNG + jobs.json</text>
+<text x="368" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">(shot, seed, motion</text>
+<text x="368" y="1519" font-size="17" fill="#0f172a" xml:space="preserve">prompt), the shots</text>
+<text x="368" y="1543" font-size="17" fill="#0f172a" xml:space="preserve">where motion matters</text>
+<text x="368" y="1567" font-size="17" fill="#0f172a" xml:space="preserve">first</text>
+<path d="M 310,1507 L 350,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="650" cy="1362" r="0" fill="none"/>
+<rect x="630" y="1400" width="240" height="215" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="648" y="1435" font-size="21" font-weight="700" fill="#0f172a">Kaggle Dataset</text>
+<text x="648" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">heritage-wan-input,</text>
+<text x="648" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">private upload</text>
+<path d="M 590,1507 L 630,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="930" cy="1362" r="0" fill="none"/>
+<rect x="910" y="1400" width="240" height="215" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="928" y="1435" font-size="21" font-weight="700" fill="#0f172a">Notebook</text>
+<text x="928" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">wan_clips.ipynb:</text>
+<text x="928" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">Wan2.2-TI2V-5B image-</text>
+<text x="928" y="1519" font-size="17" fill="#0f172a" xml:space="preserve">to-video, GPU T4 x2,</text>
+<text x="928" y="1543" font-size="17" fill="#0f172a" xml:space="preserve">Internet on</text>
+<path d="M 870,1507 L 910,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="1210" cy="1362" r="0" fill="none"/>
+<rect x="1190" y="1400" width="240" height="215" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="1208" y="1435" font-size="21" font-weight="700" fill="#0f172a">Memory ladder</text>
+<text x="1208" y="1471" font-size="17" fill="#b91c1c" xml:space="preserve">limit: 704 px / 49</text>
+<text x="1208" y="1495" font-size="17" fill="#b91c1c" xml:space="preserve">frames ran out of</text>
+<text x="1208" y="1519" font-size="17" fill="#b91c1c" xml:space="preserve">memory on every shot</text>
+<text x="1208" y="1543" font-size="17" fill="#0f172a" xml:space="preserve">480 px / 33 frames /</text>
+<text x="1208" y="1567" font-size="17" fill="#0f172a" xml:space="preserve">25 steps worked</text>
+<path d="M 1150,1507 L 1190,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="1490" cy="1362" r="0" fill="none"/>
+<rect x="1470" y="1400" width="240" height="215" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="1488" y="1435" font-size="21" font-weight="700" fill="#0f172a">wan_clips.zip</text>
+<text x="1488" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">14 clips of 1.4 s +</text>
+<text x="1488" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">timings.json</text>
+<text x="1488" y="1519" font-size="17" fill="#0f172a" xml:space="preserve">77 GPU minutes; unzip</text>
+<text x="1488" y="1543" font-size="17" fill="#0f172a" xml:space="preserve">to outputs/clips/</text>
+<path d="M 1430,1507 L 1470,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="1770" cy="1362" r="0" fill="none"/>
+<rect x="1750" y="1400" width="240" height="215" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="1768" y="1435" font-size="21" font-weight="700" fill="#0f172a">Shots (Cut 2)</text>
+<text x="1768" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">make film-wan: each</text>
+<text x="1768" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">clip is cropped and</text>
+<text x="1768" y="1519" font-size="17" fill="#0f172a" xml:space="preserve">played forward then</text>
+<text x="1768" y="1543" font-size="17" fill="#0f172a" xml:space="preserve">backward to fill its</text>
+<text x="1768" y="1567" font-size="17" fill="#0f172a" xml:space="preserve">shot</text>
+<path d="M 1710,1507 L 1750,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="2050" cy="1362" r="0" fill="none"/>
+<rect x="2030" y="1400" width="240" height="215" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="2048" y="1435" font-size="21" font-weight="700" fill="#0f172a">Assemble</text>
+<text x="2048" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">same code as phase 1;</text>
+<text x="2048" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">reuses the voice,</text>
+<text x="2048" y="1519" font-size="17" fill="#0f172a" xml:space="preserve">music and subtitles</text>
+<path d="M 1990,1507 L 2030,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="2330" cy="1362" r="0" fill="none"/>
+<rect x="2310" y="1400" width="240" height="215" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="2328" y="1435" font-size="21" font-weight="700" fill="#0f172a">Films, Cut 2</text>
+<text x="2328" y="1471" font-size="17" fill="#0f172a" xml:space="preserve">wan_video/ : same</text>
+<text x="2328" y="1495" font-size="17" fill="#0f172a" xml:space="preserve">four files, real</text>
+<text x="2328" y="1519" font-size="17" fill="#0f172a" xml:space="preserve">motion; 480 px,</text>
+<text x="2328" y="1543" font-size="17" fill="#0f172a" xml:space="preserve">softer than Cut 1</text>
+<path d="M 2270,1507 L 2310,1507" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 100,1380 L 100,1400" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 2430,1400 L 2430,1220" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah)"/>
+<text x="2330" y="1340" font-size="16" fill="#475569" text-anchor="middle" font-style="italic">shown on the website</text>
+<rect x="60" y="1670" width="2480" height="70" rx="14" fill="#0f172a"/>
+<text x="90" y="1713" font-size="22" fill="#ffffff">Every model call is logged to runs.jsonl (982 rows)   ·   Every stage is cached by a hash of its inputs (274 cache hits)   ·   Fallbacks: model, then provider, then placeholder   ·   Keys only in .env   ·   $0 spent</text>
+</svg>

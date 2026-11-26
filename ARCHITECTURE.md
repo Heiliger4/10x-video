@@ -2,6 +2,8 @@
 
 ## Stages
 
+The whole flow as one picture, with the tool at each stage and the free-tier limits met on the way: [pipeline_diagram.png](pipeline_diagram.png) ([SVG](pipeline_diagram.svg)).
+
 ```
 storyboard.json ──validate──┐   (every stage reads it; a schema checks it first)
                             ├─► translate ──► translations/<lang>.json        (every language after the first)
