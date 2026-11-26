@@ -222,6 +222,12 @@
       <div class="head"><div><p class="kicker">Architecture</p><h1>Pipeline</h1>
         <p class="lede">One file is the contract. Six stages read it, write their output, and save the result by a hash of their inputs, so changing one shot regenerates only that shot.</p></div>
         <a class="btn" href="${root}docs/ARCHITECTURE.html">Full architecture notes</a></div>
+      <h2>The whole flow in one picture</h2>
+      <p class="muted" style="max-width:52em">Phase 1 builds the whole film: the four generation stages, then shots, assembly and the website. Phase 2, added last, upgrades the pictures to real video on a free Kaggle GPU. Red text marks the free-tier limits met on the way.</p>
+      <a href="${root}media/pipeline_diagram.png" target="_blank" rel="noopener" aria-label="Open the pipeline diagram at full size">
+        <img src="${root}media/pipeline_diagram.png" alt="Pipeline diagram. Phase 1: story and storyboard.json, schema check, then translate, narration, keyframes and music, then shots, assemble, films and website. Phase 2, added last: keyframes go to Kaggle, Wan 2.2 makes 14 clips, which become shots for the second cut." width="2600" height="1765" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff"></a>
+      <p class="note" style="margin-top:10px">Click the picture to open it at full size. <a href="${root}media/pipeline_diagram.png" download style="color:var(--accent)">Download PNG</a> · <a href="${root}media/pipeline_diagram.svg" download style="color:var(--accent)">Download SVG</a></p>
+      <h2>The stages as a strip</h2>
       ${D.diagram}
       <h2>Stage by stage</h2>
       <div class="stages">${STAGES.map(([n, r, w, m, note]) => `<div class="stage-card"><h3>${n}</h3>

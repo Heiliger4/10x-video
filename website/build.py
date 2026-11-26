@@ -247,10 +247,13 @@ def doc_body(name):
         href, label = m.group(1), m.group(2)
         if href.startswith(("http", "#", "mailto")):
             return m.group(0)
+        if href.startswith("pipeline_diagram"):
+            return f'<a href="../media/{href}">{label}</a>'
         stem = href.split("#")[0].removesuffix(".md")
         return f'<a href="{stem}.html">{label}</a>' if href.endswith(".md") and stem in known else label
 
     body = re.sub(r'<a href="([^"]+)">(.*?)</a>', fix, body, flags=re.S)
+    body = body.replace('src="pipeline_diagram.png"', 'src="../media/pipeline_diagram.png"')
     if name == "ARCHITECTURE":
         # replace the text drawing under "Stages" with the real diagram; keep the text version folded underneath
         body = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: diagram.html_block() +
@@ -272,6 +275,9 @@ def main():
                  "-vf", "scale=720:720", "-q:v", "4", str(MEDIA / "shots" / f"{sh['id']}.jpg")])
     for f in ("style.css", "app.js"):
         shutil.copyfile(WEB / f, SITE / "assets" / f)
+    for f in ("pipeline_diagram.png", "pipeline_diagram.svg"):          # the whole-flow picture
+        if (ROOT / f).exists():
+            shutil.copyfile(ROOT / f, MEDIA / f)
     (SITE / "assets" / "img").mkdir(parents=True, exist_ok=True)
     for f in (WEB / "img").iterdir():
         shutil.copyfile(f, SITE / "assets" / "img" / f.name)
