@@ -1108,3 +1108,311 @@
 {"ts": "2026-11-26T08:23:21+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 22.43, "params": {"motion": "pull_out", "duration_s": 11.0}, "key": "467471d9b8de794b"}
 {"ts": "2026-11-26T08:23:21+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 20.73, "params": {"motion": "pull_out", "duration_s": 11.0}, "key": "dbfd64ba2379a87b"}
 {"ts": "2026-11-26T08:25:52+00:00", "stage": "assemble", "lang": "am", "model": "ffmpeg", "ok": true, "latency_s": 150.88, "params": {"duration_s": 108.79, "loudnorm_input_i": "-18.92", "subtitle_cues": 23}}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "hfspace", "cache": "hit", "key": "62bcdae66f208596"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:19:20+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:22:20+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:22:20+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:22:20+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:22:20+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:22:20+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "model": "@cf/black-forest-labs/flux-1-schnell", "ok": true, "latency_s": 3.86, "params": {"seed": 301, "size": 1024, "prompt": "close-up of a boy's hands picking ripe red coffee cherries, a drop of morning dew on the leaf. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters"}, "key": "514442e7d25fbcff"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:22:24+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "hfspace", "cache": "hit", "key": "62bcdae66f208596"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "c6d8e3fff243a84b"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "9004ebdaaa31bed5"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "7ed6750953c07a5e"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "9b5ad4b3929f398d"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "392d09e6645ef497"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ef9fad6541c61830"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "a0f03eb0b37471e4"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "da9889d8b732e716"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "cdbc7e0653ec5cc6"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "7b64b31a0f1c8809"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "3ec74e735604b4da"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "ebf02c6fb8f04816"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "4c3efed52b45eb1e"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "d69eccfa2caac519"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ebfd0865cf21a775"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fa8cb8a771b90cbd"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ed9cf41f1c7bc9d6"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "75aa097e9cc86ff2"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "c4688d65cbebae06"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "3bd349c154a9c19d"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "0ed59ef18f02ee2e"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "f6bd7f97ec8e8bcf"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "6ca2fa3b5059bb49"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fbb94bd3b45c55d4"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "b94a4c4ad6e14577"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "ac0a8eca1e71c0a7"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "aaa6acc2b00c605d"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "6afbdd26851e3266"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "3faf86d4f1c968a2"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "80ee74a365aa1c35"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "d5f9f6acdde1f17a"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "0e5231a2ee59f6b6"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "d6aff345aee2a07e"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "c472d067cd2b6190"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "4c8a5719b5d92a1a"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "8b2af8070746514f"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "713abe4a1a77d972"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "26ab7343fd30c8de"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "140196d3e7168633"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "9d9bd2ba184f8d4a"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "5ef21f2b7b81b160"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "b60faaf99800f9fd"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "4b57e3f530c3e251"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "dc2a2605d0b1e0b4"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "c5d200648d99b7bd"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "21cbe21ddcf8981d"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "9d32b121589b18cf"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "e953cd4883e2b279"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "c0b2356f88dd1d17"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "e7c46dd257e11319"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "074b1fdfebed3ac0"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "00d22f6a67dee564"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "0a60d6c31c375113"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "734842a0692ee228"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "a7d2b9666a351be4"}
+{"ts": "2026-11-26T09:22:56+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "93d6a850e201db78"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "hfspace", "cache": "hit", "key": "62bcdae66f208596"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:26:33+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "9004ebdaaa31bed5"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "c6d8e3fff243a84b"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "392d09e6645ef497"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ef9fad6541c61830"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "9b5ad4b3929f398d"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "7ed6750953c07a5e"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "cdbc7e0653ec5cc6"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "da9889d8b732e716"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "7b64b31a0f1c8809"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "3ec74e735604b4da"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "a0f03eb0b37471e4"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "ebf02c6fb8f04816"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "d69eccfa2caac519"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "4c3efed52b45eb1e"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "c4688d65cbebae06"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ebfd0865cf21a775"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fa8cb8a771b90cbd"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ed9cf41f1c7bc9d6"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "75aa097e9cc86ff2"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "3bd349c154a9c19d"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "0ed59ef18f02ee2e"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "f6bd7f97ec8e8bcf"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "b94a4c4ad6e14577"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "ac0a8eca1e71c0a7"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "6ca2fa3b5059bb49"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "80ee74a365aa1c35"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fbb94bd3b45c55d4"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "6afbdd26851e3266"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "aaa6acc2b00c605d"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "3faf86d4f1c968a2"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "c472d067cd2b6190"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "d6aff345aee2a07e"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "d5f9f6acdde1f17a"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "0e5231a2ee59f6b6"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "8b2af8070746514f"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "4c8a5719b5d92a1a"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "26ab7343fd30c8de"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "713abe4a1a77d972"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "9d9bd2ba184f8d4a"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "140196d3e7168633"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "b60faaf99800f9fd"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "5ef21f2b7b81b160"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "21cbe21ddcf8981d"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "c5d200648d99b7bd"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "dc2a2605d0b1e0b4"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "4b57e3f530c3e251"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "e953cd4883e2b279"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "9d32b121589b18cf"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "074b1fdfebed3ac0"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "c0b2356f88dd1d17"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "00d22f6a67dee564"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "e7c46dd257e11319"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "734842a0692ee228"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "a7d2b9666a351be4"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "9x16", "cache": "hit", "key": "0a60d6c31c375113"}
+{"ts": "2026-11-26T09:27:28+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "16x9", "cache": "hit", "key": "93d6a850e201db78"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "hfspace", "cache": "hit", "key": "62bcdae66f208596"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:28:49+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:30:27+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:30:27+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:30:27+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:30:27+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:30:27+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "model": "@cf/black-forest-labs/flux-1-schnell", "ok": true, "latency_s": 3.02, "params": {"seed": 301, "size": 1024, "prompt": "close-up of a boy's hands picking ripe red coffee cherries from a branch, a small goat sniffing at the branch behind. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters"}, "key": "d37263e69d66c7cc"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:30:30+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "cache": "hit", "key": "d37263e69d66c7cc"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:59:32+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "cache": "hit", "key": "d37263e69d66c7cc"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T09:59:58+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "cache": "hit", "key": "d37263e69d66c7cc"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T10:00:10+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "cache": "hit", "key": "d37263e69d66c7cc"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T10:00:37+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T10:02:18+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T10:02:18+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T10:02:18+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T10:02:18+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T10:02:18+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "model": "@cf/black-forest-labs/flux-1-schnell", "ok": true, "latency_s": 34.86, "params": {"seed": 301, "size": 1024, "prompt": "A young boy watches as a curious goat nibbles bright red coffee cherries from a low-hanging branch.. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters"}, "key": "7ab023766452c518"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T10:02:53+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "cache": "hit", "key": "7ab023766452c518"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T10:19:55+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T10:20:22+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T10:20:22+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T10:20:22+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T10:20:22+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T10:20:22+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "model": "@cf/black-forest-labs/flux-1-schnell", "ok": true, "latency_s": 4.72, "params": {"seed": 301, "size": 1024, "prompt": "A small goat stands beside a young boy holding a handful of freshly picked red coffee cherries in the Ethiopian countryside.. cinematic documentary historical reconstruction, Ethiopian highlands, natural warm light, soft morning mist, rich greens and earthy reds, 35mm film grain, shallow depth of field, subject centred in frame, no text, no letters"}, "key": "77bee27112008b62"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T10:20:26+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s1_1", "provider": "hfspace", "cache": "hit", "key": "d16d906501a7aa8f"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s1_2", "provider": "cloudflare", "cache": "hit", "key": "819f6bebed71db98"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s2_1", "provider": "hfspace", "cache": "hit", "key": "e83992e75e97265b"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s2_2", "provider": "hfspace", "cache": "hit", "key": "a10bdad7474b1774"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s2_3", "provider": "hfspace", "cache": "hit", "key": "4646438bb1f917e9"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s3_1", "provider": "cloudflare", "cache": "hit", "key": "7ab023766452c518"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s3_2", "provider": "hfspace", "cache": "hit", "key": "0eb11b9dbbeddf25"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s4_1", "provider": "cloudflare", "cache": "hit", "key": "45b301786e134919"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s4_2", "provider": "cloudflare", "cache": "hit", "key": "f53bdb7d529ccea7"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s4_3", "provider": "cloudflare", "cache": "hit", "key": "2211e1eaa4625a53"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s5_1", "provider": "cloudflare", "cache": "hit", "key": "1a2650af56e1bc8c"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s5_2", "provider": "cloudflare", "cache": "hit", "key": "6bbcc60771fcb637"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s6_1", "provider": "cloudflare", "cache": "hit", "key": "34a612f190f3cb3b"}
+{"ts": "2026-11-26T10:20:58+00:00", "stage": "keyframes", "shot": "s6_2", "provider": "cloudflare", "cache": "hit", "key": "0bbbc976c4fd1ab3"}
