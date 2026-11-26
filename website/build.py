@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUTS = ROOT / "outputs"
 SITE = ROOT / "website" / "public"
 AUTHOR = os.environ.get("SITE_AUTHOR", "Kidus Paulos")
+SITE_URL = "https://10x-video.vercel.app"
 REPO = "https://github.com/Heiliger4/10x-video"
 MEDIA = SITE / "media"
 WEB = ROOT / "website" / "src"
@@ -149,13 +150,13 @@ def build_data(sb):
     return {"title": sb["title"], "logline": sb["logline"], "audience": sb["audience"], "intent": sb["intent"],
             "style_block": sb["style_block"], "characters": sb["characters"], "films": films, "scenes": scenes,
             "end_card": sb["end_card"], "amharic_reviewed": tr.get("reviewed", False),
-            "author": AUTHOR, "repo": REPO, "stats": log_stats(),
+            "author": AUTHOR, "repo": REPO, "links": {k: v for k, v in json.loads((WEB / "links.json").read_text()).items() if not k.startswith("_")}, "stats": log_stats(),
             "journal": {"failures": journal("FAILURES", "failure"), "experiments": journal("EXPERIMENTS", "experiment")},
             "docs": [{"name": n, "title": t} for n, t in DOCS if n != "STORY"], "diagram": diagram.html_block()}
 
 
 MARK = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" '
-        'fill="var(--accent)"/><ellipse cx="16" cy="17" rx="7" ry="9" fill="none" stroke="#fff" stroke-width="2.2" '
+        'fill="var(--accent-fill)"/><ellipse cx="16" cy="17" rx="7" ry="9" fill="none" stroke="#fff" stroke-width="2.2" '
         'transform="rotate(25 16 17)"/><path d="M12.5 10.5c3 2.5 4 6 3.2 11" fill="none" stroke="#fff" stroke-width="2.2" '
         'stroke-linecap="round"/></svg>')
 
@@ -164,6 +165,12 @@ SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>{title}</title>
 <meta name="description" content="An AI-assisted short film about the Ethiopian legend of Kaldi and the discovery of coffee, built by a reproducible pipeline.">
 <meta name="theme-color" content="#0a1322">
+<meta name="author" content="Kidus Paulos">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cellipse cx='16' cy='17' rx='7' ry='9' fill='none' stroke='white' stroke-width='2.4' transform='rotate(25 16 17)'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Goat That Changed the World">
+<meta property="og:title" content="{title}"><meta property="og:description" content="A film by Kidus Paulos: the Ethiopian legend of Kaldi and the discovery of coffee, in English and Amharic. AI-assisted, built by a reproducible pipeline.">
+<meta property="og:image" content="{site}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}/assets/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/style.css">
@@ -177,10 +184,10 @@ SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 {credit}
 <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></aside>
 <main id="app" tabindex="-1">{body}</main></div>
-<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kaldi is a traditional legend, not a verified historical account.</footer>
+<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kaldi is a traditional legend, not a verified historical account.<span class="foot-note">Independent submission to the 10 Academy AI-Content Generation challenge. This is not an official 10 Academy website; the 10 Academy name and logo belong to their owners.</span></footer>
 {script}</body></html>"""
 
-ROUTES = [("film", "Film"), ("storyboard", "Storyboard"), ("pipeline", "Pipeline"), ("telemetry", "Telemetry"), ("journal", "Journal")]
+ROUTES = [("film", "Film"), ("review", "For reviewers"), ("storyboard", "Storyboard"), ("pipeline", "Pipeline"), ("telemetry", "Telemetry"), ("journal", "Journal")]
 
 
 def page(title, body, prefix, active, script):
@@ -192,7 +199,7 @@ def page(title, body, prefix, active, script):
               f'<b>{html.escape(AUTHOR)}</b><a href="{REPO}" target="_blank" rel="noopener">Source on GitHub ↗</a></div></div>')
     by = f'<span class="foot-by">© 2026 {html.escape(AUTHOR)}</span>'
     return SHELL.format(title=html.escape(title), p=prefix, mark=MARK, nav=nav, docs=docs, body=body, script=script,
-                        credit=credit, by=by)
+                        credit=credit, by=by, site=SITE_URL)
 
 
 def doc_body(name):
@@ -228,6 +235,9 @@ def main():
                  "-vf", "scale=720:720", "-q:v", "4", str(MEDIA / "shots" / f"{sh['id']}.jpg")])
     for f in ("style.css", "app.js"):
         shutil.copyfile(WEB / f, SITE / "assets" / f)
+    (SITE / "assets" / "img").mkdir(parents=True, exist_ok=True)
+    for f in (WEB / "img").iterdir():
+        shutil.copyfile(f, SITE / "assets" / "img" / f.name)
     data = build_data(sb)
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False))
     (SITE / "index.html").write_text(page(

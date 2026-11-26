@@ -1,17 +1,17 @@
 /* The Goat That Changed the World: site styles. Flat blue palette, no gradients. */
 :root{
   --bg:#0a1322;--rail:#0d1a2e;--surface:#101e36;--raised:#16294a;--line:#22375c;
-  --text:#eaf1fe;--muted:#9db0d1;--faint:#6a7fa6;--accent:#3d8bff;--accent-soft:rgba(61,139,255,.14);
+  --text:#eaf1fe;--muted:#9db0d1;--faint:#94a7cd;--accent:#3d8bff;--accent-soft:rgba(61,139,255,.14);--accent-fill:#2563eb;
   --green:#8ab8ff;--gold:#b9d4ff;
   --radius:14px;--serif:"Fraunces",Georgia,"Noto Serif Ethiopic",serif;
   --sans:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){
-  --bg:#f3f7fd;--rail:#e9f0fb;--surface:#ffffff;--raised:#edf3fc;--line:#d3deef;--text:#0d1a33;--muted:#46597c;--faint:#7d8fb0;
-  --accent:#1c5fd6;--accent-soft:rgba(28,95,214,.1);--green:#5c8fe0;--gold:#7aa8ee;color-scheme:light}}
-:root[data-theme=light]{--bg:#f3f7fd;--rail:#e9f0fb;--surface:#ffffff;--raised:#edf3fc;--line:#d3deef;--text:#0d1a33;--muted:#46597c;--faint:#7d8fb0;
-  --accent:#1c5fd6;--accent-soft:rgba(28,95,214,.1);--green:#5c8fe0;--gold:#7aa8ee;color-scheme:light}
+  --bg:#f3f7fd;--rail:#e9f0fb;--surface:#ffffff;--raised:#edf3fc;--line:#d3deef;--text:#0d1a33;--muted:#46597c;--faint:#586b90;
+  --accent:#1c5fd6;--accent-soft:rgba(28,95,214,.1);--accent-fill:#1c5fd6;--green:#5c8fe0;--gold:#7aa8ee;color-scheme:light}}
+:root[data-theme=light]{--bg:#f3f7fd;--rail:#e9f0fb;--surface:#ffffff;--raised:#edf3fc;--line:#d3deef;--text:#0d1a33;--muted:#46597c;--faint:#586b90;
+  --accent:#1c5fd6;--accent-soft:rgba(28,95,214,.1);--accent-fill:#1c5fd6;--green:#5c8fe0;--gold:#7aa8ee;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit}
@@ -243,3 +243,25 @@ details.j summary{transition:background .2s;border-radius:12px}details.j summary
   .credit{display:none}.theme{margin:0 0 0 auto}  .hero{border-radius:20px}.hero-art{width:62%;opacity:.5;right:-40px}.hero h1{max-width:none}
   .hero-actions .btn{flex:1 1 auto;justify-content:center}.hero-facts{gap:8px 20px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#app.enter,.hero-art,.dg-arc{animation:none}.bar i{transition:none}}
+
+/* ====================== professional finish: accessibility, challenge badge, reviewers ====================== */
+/* filled blue surfaces keep white text at 4.5:1 or better */
+.btn.primary,.avatar,.dg-badge-h,.stage-card h3::before,.filters button[aria-pressed=true],.skip{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+.dg-badge{fill:var(--accent-fill)}
+.challenge{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:7px 16px 7px 7px;margin:0 0 22px;font-size:14px;color:var(--muted)}
+.challenge b{color:var(--text)}
+.logo-chip{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:5px 10px}.logo-chip img{display:block;height:30px;width:auto}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.crit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.crit{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:border-color .25s,transform .3s var(--ease)}
+.crit:hover{border-color:var(--accent);transform:translateY(-2px)}
+.crit-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.crit h3{font:600 16px/1.35 var(--sans);margin:0}
+.pts{flex:none;font:600 12px var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.crit p{margin:0;color:var(--muted);font-size:14.5px}.linkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.credit-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.credit-card p{margin:0;font-size:14px;color:var(--muted)}.credit-card a{color:var(--accent)}
+.foot-note{flex-basis:100%;margin-top:6px;max-width:60em}
+:root{--focus:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:900px){.challenge{font-size:13px}.crit-grid{grid-template-columns:1fr}}
+@media print{.rail,.hero-actions,.controls-row,.foot-note,.theme{display:none}.shell{display:block}body{background:#fff;color:#000}.rv{opacity:1!important;transform:none!important}}

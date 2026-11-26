@@ -29,7 +29,7 @@
     ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
         { threshold: .06, rootMargin: '0px 0px -3% 0px' }) : null;
   function polish(scope = app) {             // staggered reveal as things scroll into view
-    $$('h2, .panel, .card, .stage-card, .kpi, details.j, .links a, .diagram, .chap, .hero-facts li', scope).forEach((el, i) => {
+    $$('h2, .panel, .card, .stage-card, .kpi, details.j, .links a, .diagram, .chap, .hero-facts li, .crit, .credit-card', scope).forEach((el, i) => {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 55 + 'ms');
       io ? io.observe(el) : el.classList.add('in');
@@ -62,17 +62,19 @@
     const initials = (D.author || '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
     app.innerHTML = `
       <section class="hero">${ART}
+        <div class="challenge"><span class="logo-chip"><img src="${root}assets/img/10academy-logo.png" alt="10 Academy" width="88" height="30"></span>
+          <span>Submitted for the <b>AI-Content Generation</b> challenge · The Heritage Short</span></div>
         <p class="kicker">Heritage Short · An Ethiopian legend</p>
         <h1>${esc(D.title)}</h1>
         <p class="lede">${esc(D.logline)}</p>
         ${D.author ? `<div class="byline"><span class="avatar" aria-hidden="true">${esc(initials)}</span><div><b>A film by ${esc(D.author)}</b><small>Story, pipeline and website</small></div></div>` : ''}
         <div class="hero-actions"><button class="btn primary" id="watch" type="button">▶ Watch the film</button>
-          <a class="btn" href="#storyboard">Explore the storyboard</a><a class="btn" href="#pipeline">How it's made</a></div>
+          <a class="btn" href="#storyboard">Explore the storyboard</a><a class="btn" href="#pipeline">How it's made</a><a class="btn" href="${D.repo}" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
         <ul class="hero-facts"><li><b>${D.scenes.length}</b> scenes</li><li><b>${shotCount}</b> shots</li><li><b>2</b> languages</li>
           <li><b>${mmss(D.films.en.duration)}</b> minutes</li><li><b>$0</b> spent</li></ul>
       </section>
       <div class="controls-row" id="player">
-        ${seg('lang', 'Narration language', [['en', 'English'], ['am', '<span class="am">አማርኛ</span> Amharic']], state.lang)}
+        ${seg('lang', 'Narration language', [['en', 'English'], ['am', '<span class="am" lang="am">አማርኛ</span> Amharic']], state.lang)}
         ${seg('fmt', 'Format', [['9x16', 'Vertical 9:16'], ['16x9', 'Horizontal 16:9']], state.fmt)}
       </div>
       <div class="film">
@@ -84,7 +86,17 @@
       ${D.amharic_reviewed ? '' : '<p class="note">The Amharic narration is an AI translation that was corrected by hand. It still needs review by a native speaker. The Amharic film has English subtitles burned in.</p>'}
       <h2>Who it's for</h2>
       <div class="two"><div class="panel q"><div class="lab">Audience</div><p style="margin:0">${esc(D.audience)}</p></div>
-      <div class="panel q"><div class="lab">What they should feel</div><p style="margin:0">${esc(D.intent)}</p></div></div>`;
+      <div class="panel q"><div class="lab">What they should feel</div><p style="margin:0">${esc(D.intent)}</p></div></div>
+      <h2>Credits</h2>
+      <div class="credits">${[
+        ['Story', 'The traditional Ethiopian legend of Kaldi, retold by the author.'],
+        ['Narration', 'Gemini text-to-speech. Amharic text translated with AI and corrected by hand.'],
+        ['Images', 'FLUX.1 schnell (Apache 2.0), run on Cloudflare Workers AI and a Hugging Face Space.'],
+        ['Music', 'An original score composed in code: plucked strings in the Ethiopian tizita scale.'],
+        ['Edit and subtitles', 'FFmpeg: cut to the voice, music ducked, subtitles burned in, loudness set to −14 LUFS.'],
+        ['Pipeline and site', `Python, open source on <a href="${D.repo}" target="_blank" rel="noopener">GitHub</a>.`]]
+        .map(([t, d]) => `<div class="credit-card"><div class="lab">${t}</div><p>${d}</p></div>`).join('')}</div>
+      <div class="note"><b>AI disclosure.</b> All pictures and voices in this film are AI-generated. No real person appears or is voiced. The story is a legend, not a verified historical account.</div>`;
     const vid = $('#vid');
     $('#watch').onclick = () => { $('#player').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); vid.play().catch(() => {}); };
     const films = () => D.films[state.lang];
@@ -96,7 +108,7 @@
       if (i === shown) return; shown = i;
       const sc = D.scenes[i];
       $('#cap').innerHTML = `<div class="lab">Scene ${i + 1} · ${esc(sc.title)}</div>
-        <p class="${state.lang === 'am' ? 'am' : ''}">${esc(sc.narration[state.lang])}</p>
+        <p class="${state.lang === 'am' ? 'am' : ''}" ${state.lang === 'am' ? 'lang="am"' : ''}>${esc(sc.narration[state.lang])}</p>
         ${state.lang === 'am' ? `<p class="en">${esc(sc.narration.en)}</p>` : ''}`;
       $$('#chaps .chap').forEach((c, k) => c.setAttribute('aria-current', k === i));
     }
@@ -273,9 +285,56 @@
     list();
   }
 
+  // ---------- For reviewers ----------
+  function viewReview() {
+    const L = D.links || {}, S = D.stats, exp = D.journal.experiments.filter(e => e.id).length, fails = D.journal.failures.length;
+    const gh = p => `${D.repo}/blob/main/${p}`;
+    const a = (href, text, ext) => `<a class="btn sm" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${text}${ext ? ' ↗' : ''}</a>`;
+    const doc = (n, t) => a(`${root}docs/${n}.html`, t);
+    const A1 = [
+      ['Software engineering and reproducibility', 20, 'A validated storyboard.json is the contract between stages. Caching by input hash, retries and fallbacks, no secrets in the repo, a complete runs.jsonl, and one command (make film) runs everything.',
+        [a('#pipeline', 'Pipeline'), a(D.repo, 'GitHub repo', 1), a(`${root}files/runs.jsonl`, 'runs.jsonl')]],
+      ['Documentation', 10, 'A README a stranger can follow, and an architecture document that explains contracts, caching and failure handling.',
+        [doc('README', 'README'), doc('ARCHITECTURE', 'Architecture')]],
+      ['Design thinking and audience', 10, 'Audience and intent are written down before generating anything; every shot has a stated reason; user tests are recorded.',
+        [doc('DESIGN', 'Design notes'), a('#storyboard', 'Storyboard')]],
+      ['Experimentation and iteration', 10, `${exp} logged experiments, each with a hypothesis, a change and a result.`,
+        [doc('EXPERIMENTS', 'Experiments'), a('#journal', 'Journal')]],
+      ['Troubleshooting and persistence', 10, `${fails} documented failures: what broke, what was tried and how each was resolved or worked around.`,
+        [doc('FAILURES', 'Failures')]],
+      ['Measurement', 5, `Latency per stage, free-tier limits found, and cost, computed from ${S.rows} logged runs.`,
+        [a('#telemetry', 'Telemetry'), doc('COSTS', 'Costs')]],
+      ['Consent, labelling and licences', 5, 'No real person is shown or voiced. Licences are listed for every model, and the AI labelling plan is documented.',
+        [doc('ETHICS', 'Ethics & labelling')]],
+      ['Report', 30, 'What was made and for whom, what the audience said, the hardest problem, which suggested practices helped, extra work and what comes next.',
+        L.report ? [a(L.report, 'Read the report', 1)] : []],
+    ];
+    const A2 = [
+      ['The film', 50, 'English and Amharic versions, each in 16:9 and 9:16, with narration, a ducked score, subtitles and an AI end card.',
+        [a('#film', 'Watch the film'), ...(L.film_vertical ? [a(L.film_vertical, 'Vertical MP4', 1)] : []), ...(L.film_horizontal ? [a(L.film_horizontal, 'Horizontal MP4', 1)] : [])]],
+      ['Walkthrough video', 30, 'The architecture, one hard decision, and one shot regenerated live from storyboard.json.',
+        L.walkthrough ? [a(L.walkthrough, 'Watch the walkthrough', 1)] : []],
+      ['Public post', 20, 'Written by the author: the story, why it matters, and one thing learned. Posted with the platform\'s AI label on.',
+        L.post ? [a(L.post, 'View the post', 1)] : []],
+    ];
+    const card = ([t, pts, d, links]) => `<article class="crit"><div class="crit-top"><h3>${t}</h3><span class="pts">${pts} pts</span></div><p>${d}</p>${links.length ? `<div class="linkrow">${links.join('')}</div>` : ''}</article>`;
+    app.innerHTML = `
+      <div class="head"><div><p class="kicker">Assessment guide</p><h1>For reviewers</h1>
+        <p class="lede">Everything needed to assess this submission, mapped to the assessment criteria and linked to the evidence.</p></div></div>
+      <div class="kpis" style="margin-bottom:8px">
+        <div class="kpi"><b>1</b><span>command to rebuild: <code class="mono">make film</code></span></div>
+        <div class="kpi"><b>${S.rows}</b><span>logged runs in runs.jsonl</span></div>
+        <div class="kpi"><b>${exp}</b><span>logged experiments</span></div>
+        <div class="kpi"><b>${fails}</b><span>documented failures</span></div>
+        <div class="kpi"><b>2</b><span>languages, 2 aspect ratios</span></div></div>
+      <h2>Assignment 1 · Codebase and report</h2><div class="crit-grid">${A1.map(card).join('')}</div>
+      <h2>Assignment 2 · Film, walkthrough and post</h2><div class="crit-grid">${A2.map(card).join('')}</div>
+      <p class="note">Source code and all documents are public at <a href="${D.repo}" target="_blank" rel="noopener" style="color:var(--accent)">${D.repo.replace('https://', '')}</a>. Run <code class="mono">make film</code> from a clean clone to rebuild the film from storyboard.json.</p>`;
+  }
+
   // ---------- router ----------
-  const views = { film: viewFilm, storyboard: viewStoryboard, pipeline: viewPipeline, telemetry: viewTelemetry, journal: viewJournal };
-  const names = { film: 'Film', storyboard: 'Storyboard', pipeline: 'Pipeline', telemetry: 'Telemetry', journal: 'Journal' };
+  const views = { film: viewFilm, review: viewReview, storyboard: viewStoryboard, pipeline: viewPipeline, telemetry: viewTelemetry, journal: viewJournal };
+  const names = { film: 'Film', review: 'For reviewers', storyboard: 'Storyboard', pipeline: 'Pipeline', telemetry: 'Telemetry', journal: 'Journal' };
   function route() {
     const r = views[location.hash.slice(1)] ? location.hash.slice(1) : 'film';
     $$('.rail .nav:not(.docs) a').forEach(a => a.setAttribute('aria-current', a.dataset.route === r ? 'page' : 'false'));
