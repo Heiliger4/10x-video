@@ -1,6 +1,6 @@
 # Experiments
 
-Format: hypothesis → change → result → decision. Evidence is in `runs.jsonl`, `FAILURES.md` or the files named. Entries E1–E8 and E13–E17 are done; E9 is partly done (GPU cost measured, blind preference test not run); E10–E12 are planned and have no result yet.
+Format: hypothesis → change → result → decision. Evidence is in `runs.jsonl`, `FAILURES.md` or the files named. Entries E1–E8 and E13–E18 are done; E9 is partly done (GPU cost measured, blind preference test not run); E10–E12 are planned and have no result yet.
 
 ## E1 — Can the free Gemini key cover every stage?
 - **Hypothesis:** one Gemini key can do script, narration, keyframes and music, as last year's version of this challenge allowed.
@@ -79,3 +79,9 @@ Format: hypothesis → change → result → decision. Evidence is in `runs.json
 - **Result:** the model loaded in about 287 s but every shot ran out of GPU memory (see FAILURES.md); the first zip held only `timings.json`. A rewritten notebook steps down through smaller settings and falls back to sequential offload. What worked for all 14 shots: **480 px, 33 frames (1.4 s), 25 steps**, about **5.5 GPU minutes per clip, 77.0 GPU minutes in total**; 23 attempts failed before that.
 - **Decision:** keep both cuts side by side. `make film` builds the pan/zoom cut (sharper, 1024 px pictures); `make film-wan` builds the Wan cut (real motion, softer at 480 px, each 1.4 s clip played forward then backward to fill the shot). Same narration, score and subtitles, so only the picture differs.
 - **Not tested:** whether viewers prefer one cut (E9, open).
+
+## E18 — Does a dedicated Amharic voice fix the pronunciation?
+- **Hypothesis:** Gemini TTS is a general model and mispronounces Amharic; a neural voice trained for Amharic reads the same text more naturally.
+- **Change:** made samples of scenes 1 and 4 with Gemini (current), Microsoft am-ET-AmehaNeural (male) and am-ET-MekdesNeural (female) through the edge-tts library, rate -8 percent. I listened as a native speaker (the text itself had already been judged good).
+- **Result:** Ameha chosen. Narration for Amharic now comes from `synth_edge()` in `pipeline/narration.py`, set per language by `voice.engine_by_lang` in `storyboard.json`; English stays on Gemini. Amharic speech is 103.7 s (Gemini: 108.2 s).
+- **Caveats:** edge-tts is an unofficial client of Microsoft's Edge read-aloud service, so it could change or be blocked; the official route for the same voices is Azure Speech (free tier 500,000 characters a month, needs an account). The Amharic voice is now male in both languages. Needs re-testing with the original five listeners.

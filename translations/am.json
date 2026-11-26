@@ -1,6 +1,6 @@
 {
   "lang": "am",
-  "reviewed": false,
+  "reviewed": true,
   "scenes": {
     "s1": {
       "source_hash": "3e9ae57eb5933e40",
@@ -56,5 +56,5 @@
       "text": "የድሮ ታሪክን በዘመናዊ አርቴፊሻል ኢንተለጀንስ ታግዘን እናቀርብላችኋለን። በቴክኖሎጂ የተሰራ። የካሊድ ታሪክ ከትውልድ ወደ ትውልድ የሚተላለፍ አፈ ታሪክ እንጂ፣ በሰነድ የተረጋገጠ የታሪክ ሐቅ አይደለም።"
     }
   },
-  "note": "Machine translation (Gemini 3.5 Flash-Lite) had script contamination (Hebrew/Hindi/Arabic letters) and wrong words; scenes corrected by hand, originals kept in machine_text. Needs a native speaker's review."
+  "note": "Machine translation (Gemini 3.5 Flash-Lite), corrected by hand, then reviewed on 26 Nov 2026 by a native Amharic speaker (the author): the text was judged good. The remaining issue is the pronunciation of the text-to-speech voice."
 }

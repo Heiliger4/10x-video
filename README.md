@@ -6,11 +6,11 @@ A short documentary-style film about the Ethiopian legend of Kalid, the goat her
 
 **Live site:** https://10x-video.vercel.app (films, storyboard, pipeline, telemetry from `runs.jsonl`, journal, docs)
 
-- Two languages: **English** (the original story text word for word, [STORY.md](STORY.md)) and **Amharic** (translated by Gemini into `translations/am.json`, to be checked by a native speaker). Narration by Gemini TTS.
+- Two languages: **English** (the original story text word for word, [STORY.md](STORY.md)) and **Amharic** (translated by Gemini into `translations/am.json`, corrected by hand and reviewed by a native speaker; voiced by Microsoft's am-ET-AmehaNeural through edge-tts, because Gemini mispronounced Amharic). Narration by Gemini TTS (English) and Microsoft am-ET-AmehaNeural (Amharic).
 - Pictures: 14 FLUX.1 schnell keyframes animated with slow pans and zooms (Ken Burns), shared by both languages
 - Music: an original score composed in code (`pipeline/score.py`: krar-like plucked strings in the Ethiopian *tizita* minor scale, a soft pad and hand drum, following the storyboard's cues), ducked under the voice. An ACE-Step 1.5 score replaces it when `outputs/music/score.flac` exists.
 - Output per language: `outputs/final/film_<lang>_16x9.mp4` and `film_<lang>_9x16.mp4` with burned-in subtitles in the film's own language (Amharic film: Amharic), −14 LUFS, AI end card; `subtitles_<lang>.srt` and, for Amharic, `subtitles_am_en.srt` (English)
-- Length: English 1:45, Amharic 1:57 (see [DESIGN.md](DESIGN.md) for why they run past the 60–90 s target)
+- Length: English 1:45, Amharic 1:49 (see [DESIGN.md](DESIGN.md) for why they run past the 60–90 s target)
 
 ## Run it
 
@@ -30,7 +30,7 @@ Run one stage at a time with `make validate`, `make translate`, `make narration`
 
 | Variable | Used for | Where to get it | Free? |
 |---|---|---|---|
-| `GEMINI_API_KEY` | translation (Gemini Flash) and narration (Gemini TTS) | Google AI Studio | yes, ~10 TTS requests/day per model |
+| `GEMINI_API_KEY` | translation (Gemini Flash) and English narration (Gemini TTS); Amharic narration uses edge-tts and needs no key | Google AI Studio | yes, ~10 TTS requests/day per model |
 | `CF_ACCOUNT_ID`, `CF_API_TOKEN` | keyframes (FLUX.1 schnell on Workers AI) | Cloudflare dashboard → Workers AI → API token | yes, daily allowance |
 | `HF_TOKEN` | keyframes fallback (FLUX.1 schnell Space, ZeroGPU) | huggingface.co/settings/tokens, fine-grained, "Make calls to Inference Providers" | yes, small daily GPU allowance |
 
@@ -61,10 +61,9 @@ Nothing on the free tiers used here. A full run from an empty cache makes 9 tran
 ## Status
 
 - [x] Narration, keyframes, Ken Burns shots, ducking, loudness, subtitles, end card, both aspect ratios
-- [x] Amharic version (translation needs a native-speaker check; set `"reviewed": true` in `translations/am.json` after)
+- [x] Amharic version (translation reviewed by a native speaker; voice switched from Gemini to Microsoft Ameha after listeners found the pronunciation mechanical)
 - [x] Background score for all versions (composed in code)
 - [ ] ACE-Step 1.5 score: `make score-ace` on the HF Space when the daily ZeroGPU quota allows, then copy the chosen candidate to `outputs/music/score.flac`
 - [x] Image-to-video clips (Wan 2.2): `make kaggle-pack` prepares the inputs, `kaggle/wan_clips.ipynb` made 14 clips on a free Kaggle GPU (77 GPU minutes, committed in `outputs/clips/`); `make film-wan` builds a second cut into `outputs/final_wan/`. `make film` still builds the pan/zoom cut.
 - [x] User test 1 (radio cut, 5 listeners) recorded in DESIGN.md
 - [ ] User test 2 (near-final cut on a phone)
-- [ ] Native-speaker review of the Amharic translation

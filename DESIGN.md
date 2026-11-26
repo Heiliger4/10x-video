@@ -44,8 +44,9 @@
 **What I changed because of it**
 
 - English: removed the style instruction from the English narration (`voice.style_by_lang.en = ""`), regenerated all 6 scenes, and checked each transcript for the instruction. The English narration is now 101.7 s of speech; shot timing, music and both films were rebuilt from it. (The Amharic version had the same fix earlier, after a similar complaint.)
-- Amharic: not changed yet. I will not rewrite grammar without a native speaker. The translation is still marked `reviewed: false`; the sentences at scene 2 and scene 4 go to the reviewer first (`deliverables/amharic_translation_for_review.json`).
-- Still open: Amharic TTS pronunciation is a limit of the model; options to test are other voices, splitting long sentences, and adding vowel-marked spellings.
+- Amharic text: I reviewed it as a native speaker and judged the text good, so the grammar complaints are about how the voice reads it, not the words. Marked `reviewed: true`.
+- Amharic voice: replaced Gemini TTS with Microsoft's am-ET-AmehaNeural (see EXPERIMENTS E18), chosen by listening to samples of the same scenes with Gemini, Ameha and Mekdes.
+- Still open: re-test the new Amharic voice with the same three Amharic listeners.
 - English delivery (pauses, emphasis, "conversational") is not addressed by removing the prefix alone; to retest after the next cut.
 
 ## User test 2 — near-final cut

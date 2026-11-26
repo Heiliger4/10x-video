@@ -90,7 +90,7 @@
       <h2>Credits</h2>
       <div class="credits">${[
         ['Story', 'The traditional Ethiopian legend of Kalid, retold by the author.'],
-        ['Narration', 'Gemini text-to-speech. Amharic text translated with AI and corrected by hand.'],
+        ['Narration', 'English: Gemini text-to-speech. Amharic: Microsoft am-ET-AmehaNeural. Amharic text translated with AI, corrected by hand and reviewed by a native speaker.'],
         ['Images', 'FLUX.1 schnell (Apache 2.0), run on Cloudflare Workers AI and a Hugging Face Space.'],
         ['Music', 'An original score composed in code: plucked strings in the Ethiopian tizita scale.'],
         ['Edit and subtitles', 'FFmpeg: cut to the voice, music ducked, subtitles burned in, loudness set to −14 LUFS.'],
@@ -203,7 +203,7 @@
   const STAGES = [
     ['Translate', 'English narration and end card', 'translations/am.json', 'Gemini Flash models, tried in order',
       'Keyed by a hash of the English source, so a native speaker\'s edits survive reruns.'],
-    ['Narration', 'Scene text and voice settings', 'One WAV per scene, per language', 'Gemini text-to-speech, four models in order',
+    ['Narration', 'Scene text and voice settings', 'One WAV per scene, per language', 'Gemini text-to-speech (English), Microsoft Ameha (Amharic)',
       'Every clip is transcribed. If the delivery instruction was spoken aloud, the clip is rejected.'],
     ['Keyframes', 'Prompt, character sheet, style block, seed', 'One square PNG per shot', 'FLUX.1 schnell on Cloudflare, then a Hugging Face Space',
       'Both film shapes are cropped from one square picture. A failed shot becomes a labelled placeholder that is never cached.'],
@@ -232,7 +232,7 @@
       <h2>Built for failure</h2>
       <p class="muted" style="max-width:46em">Free services ran out all day, so every stage has an ordered list of fallbacks, and every attempt is logged to <code class="mono">runs.jsonl</code>.</p>
       <div class="panel">${chain('Pictures', ['Cloudflare FLUX.1 schnell', 'Hugging Face Space', 'Labelled placeholder'])}
-        ${chain('Voice', ['Gemini 3.8 Flash TTS', '3.8 Flash-Lite TTS', '3.1 Flash TTS preview', '2.5 Flash TTS', 'Timed silence'])}
+        ${chain('Voice', ['Gemini 3.8 Flash TTS', '3.8 Flash-Lite TTS', '3.1 Flash TTS preview', '2.5 Flash TTS', 'Timed silence'] /* English; Amharic uses Microsoft Ameha */)}
         ${chain('Translation', ['Gemini 3.5 Flash', '3.8 Flash', '3.5 Flash-Lite'])}</div>`;
   }
 

@@ -80,6 +80,19 @@
             "type": "string"
           },
           "description": "Optional per-language delivery instruction replacing `style`"
+        },
+        "engine_by_lang": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["engine", "voice"],
+            "properties": {
+              "engine": {"enum": ["edge"]},
+              "voice": {"type": "string"},
+              "rate": {"type": "string"}
+            }
+          },
+          "description": "Optional per-language TTS engine other than Gemini (e.g. Microsoft Amharic voice via edge-tts)"
         }
       }
     },

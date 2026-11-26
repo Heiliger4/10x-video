@@ -27,6 +27,13 @@
     "style_by_lang": {
       "en": "",
       "am": ""
+    },
+    "engine_by_lang": {
+      "am": {
+        "engine": "edge",
+        "voice": "am-ET-AmehaNeural",
+        "rate": "-8%"
+      }
     }
   },
   "scenes": [

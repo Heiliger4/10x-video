@@ -980,3 +980,131 @@
 {"ts": "2026-11-26T07:46:26+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 9.24, "params": {"motion": "pan_right", "duration_s": 7.042}, "key": "a7ab7ec02f3f7740"}
 {"ts": "2026-11-26T07:48:48+00:00", "stage": "assemble", "lang": "en", "model": "ffmpeg", "ok": true, "latency_s": 142.45, "params": {"duration_s": 104.62, "loudnorm_input_i": "-18.55", "subtitle_cues": 35}}
 {"ts": "2026-11-26T07:51:29+00:00", "stage": "assemble", "lang": "am", "model": "ffmpeg", "ok": true, "latency_s": 160.56, "params": {"duration_s": 117.25, "loudnorm_input_i": "-18.76", "subtitle_cues": 23}}
+{"ts": "2026-11-26T08:16:22+00:00", "stage": "narration", "shot": "s1", "model": "gemini-3.8-flash-tts", "cache": "hit", "key": "3f4ef721863a1cce"}
+{"ts": "2026-11-26T08:16:22+00:00", "stage": "narration", "shot": "s2", "model": "gemini-3.8-flash-tts", "cache": "hit", "key": "c71b5a522f86ad6d"}
+{"ts": "2026-11-26T08:16:22+00:00", "stage": "narration", "shot": "s3", "model": "gemini-3.8-flash-tts", "cache": "hit", "key": "863b8bb02b378847"}
+{"ts": "2026-11-26T08:16:22+00:00", "stage": "narration", "shot": "s4", "model": "gemini-3.8-flash-lite-tts", "cache": "hit", "key": "f1518a33175c15bf"}
+{"ts": "2026-11-26T08:16:22+00:00", "stage": "narration", "shot": "s5", "model": "gemini-3.8-flash-tts", "cache": "hit", "key": "700010d50cac30ac"}
+{"ts": "2026-11-26T08:16:22+00:00", "stage": "narration", "shot": "s6", "model": "gemini-3.8-flash-tts", "cache": "hit", "key": "0d101c74ac873fe5"}
+{"ts": "2026-11-26T08:16:25+00:00", "stage": "narration", "shot": "s1", "provider": "edge-tts", "model": "edge-tts:am-ET-AmehaNeural", "attempt": 1, "ok": true, "latency_s": 2.39, "params": {"voice": "am-ET-AmehaNeural", "rate": "-8%"}, "key": "d16287fefc4df914"}
+{"ts": "2026-11-26T08:16:29+00:00", "stage": "narration", "shot": "s2", "provider": "edge-tts", "model": "edge-tts:am-ET-AmehaNeural", "attempt": 1, "ok": true, "latency_s": 4.57, "params": {"voice": "am-ET-AmehaNeural", "rate": "-8%"}, "key": "7a069f6975fb526c"}
+{"ts": "2026-11-26T08:16:34+00:00", "stage": "narration", "shot": "s3", "provider": "edge-tts", "model": "edge-tts:am-ET-AmehaNeural", "attempt": 1, "ok": true, "latency_s": 4.85, "params": {"voice": "am-ET-AmehaNeural", "rate": "-8%"}, "key": "9f442af8e680969f"}
+{"ts": "2026-11-26T08:16:36+00:00", "stage": "narration", "shot": "s4", "provider": "edge-tts", "model": "edge-tts:am-ET-AmehaNeural", "attempt": 1, "ok": true, "latency_s": 2.3, "params": {"voice": "am-ET-AmehaNeural", "rate": "-8%"}, "key": "be2dcbfec36fd44b"}
+{"ts": "2026-11-26T08:16:40+00:00", "stage": "narration", "shot": "s5", "provider": "edge-tts", "model": "edge-tts:am-ET-AmehaNeural", "attempt": 1, "ok": true, "latency_s": 3.6, "params": {"voice": "am-ET-AmehaNeural", "rate": "-8%"}, "key": "3db2945c853015e6"}
+{"ts": "2026-11-26T08:16:47+00:00", "stage": "narration", "shot": "s6", "provider": "edge-tts", "model": "edge-tts:am-ET-AmehaNeural", "attempt": 1, "ok": true, "latency_s": 6.83, "params": {"voice": "am-ET-AmehaNeural", "rate": "-8%"}, "key": "cdad9007d0d7a00c"}
+{"ts": "2026-11-26T08:16:47+00:00", "stage": "music", "lang": "en", "cache": "hit", "key": "9cba09b32775f478"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "music", "lang": "am", "model": "procedural score (score.py, tizita minor, no AI)", "ok": true, "latency_s": 3.41, "params": {"duration_s": 108.74, "bpm": 76, "key": "D minor"}, "key": "9fa045e09608c1c0"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "9004ebdaaa31bed5"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "c6d8e3fff243a84b"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ef9fad6541c61830"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "7ed6750953c07a5e"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "392d09e6645ef497"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "9b5ad4b3929f398d"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "cdbc7e0653ec5cc6"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "a0f03eb0b37471e4"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "da9889d8b732e716"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "7b64b31a0f1c8809"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "3ec74e735604b4da"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "4c3efed52b45eb1e"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "ebf02c6fb8f04816"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "d69eccfa2caac519"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "c4688d65cbebae06"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ed9cf41f1c7bc9d6"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ebfd0865cf21a775"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fa8cb8a771b90cbd"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "75aa097e9cc86ff2"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "3bd349c154a9c19d"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "0ed59ef18f02ee2e"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "f6bd7f97ec8e8bcf"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "b94a4c4ad6e14577"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "6ca2fa3b5059bb49"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "ac0a8eca1e71c0a7"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fbb94bd3b45c55d4"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "80ee74a365aa1c35"}
+{"ts": "2026-11-26T08:16:51+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "3faf86d4f1c968a2"}
+{"ts": "2026-11-26T08:17:00+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 9.04, "params": {"motion": "push_in", "duration_s": 8.083}, "key": "6afbdd26851e3266"}
+{"ts": "2026-11-26T08:17:02+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 11.38, "params": {"motion": "push_in", "duration_s": 8.083}, "key": "aaa6acc2b00c605d"}
+{"ts": "2026-11-26T08:17:10+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 18.73, "params": {"motion": "pan_right", "duration_s": 10.5}, "key": "d6aff345aee2a07e"}
+{"ts": "2026-11-26T08:17:12+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 20.91, "params": {"motion": "pan_right", "duration_s": 10.5}, "key": "c472d067cd2b6190"}
+{"ts": "2026-11-26T08:17:14+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 13.82, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "d5f9f6acdde1f17a"}
+{"ts": "2026-11-26T08:17:16+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 14.02, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "0e5231a2ee59f6b6"}
+{"ts": "2026-11-26T08:17:25+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 11.73, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "8b2af8070746514f"}
+{"ts": "2026-11-26T08:17:30+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 13.42, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "4c8a5719b5d92a1a"}
+{"ts": "2026-11-26T08:17:30+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 18.27, "params": {"motion": "pan_left", "duration_s": 8.333}, "key": "26ab7343fd30c8de"}
+{"ts": "2026-11-26T08:17:31+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 21.31, "params": {"motion": "pan_left", "duration_s": 8.333}, "key": "713abe4a1a77d972"}
+{"ts": "2026-11-26T08:17:38+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 12.28, "params": {"motion": "static", "duration_s": 6.417}, "key": "9d9bd2ba184f8d4a"}
+{"ts": "2026-11-26T08:17:41+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 11.07, "params": {"motion": "static", "duration_s": 6.417}, "key": "140196d3e7168633"}
+{"ts": "2026-11-26T08:17:47+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 16.74, "params": {"motion": "push_in", "duration_s": 7.708}, "key": "b60faaf99800f9fd"}
+{"ts": "2026-11-26T08:17:47+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 15.87, "params": {"motion": "push_in", "duration_s": 7.708}, "key": "5ef21f2b7b81b160"}
+{"ts": "2026-11-26T08:17:53+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 15.24, "params": {"motion": "pull_out", "duration_s": 6.708}, "key": "21cbe21ddcf8981d"}
+{"ts": "2026-11-26T08:17:58+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 17.36, "params": {"motion": "pull_out", "duration_s": 6.708}, "key": "dc2a2605d0b1e0b4"}
+{"ts": "2026-11-26T08:18:00+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 13.69, "params": {"motion": "push_in", "duration_s": 5.583}, "key": "4b57e3f530c3e251"}
+{"ts": "2026-11-26T08:18:00+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 13.79, "params": {"motion": "push_in", "duration_s": 5.583}, "key": "c5d200648d99b7bd"}
+{"ts": "2026-11-26T08:18:07+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 13.99, "params": {"motion": "pan_right", "duration_s": 6.708}, "key": "9d32b121589b18cf"}
+{"ts": "2026-11-26T08:18:13+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 14.68, "params": {"motion": "pan_right", "duration_s": 6.708}, "key": "e953cd4883e2b279"}
+{"ts": "2026-11-26T08:18:15+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 14.42, "params": {"motion": "push_in", "duration_s": 5.875}, "key": "e7c46dd257e11319"}
+{"ts": "2026-11-26T08:18:15+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 14.38, "params": {"motion": "push_in", "duration_s": 5.875}, "key": "c0b2356f88dd1d17"}
+{"ts": "2026-11-26T08:18:24+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 17.38, "params": {"motion": "pan_left", "duration_s": 7.083}, "key": "074b1fdfebed3ac0"}
+{"ts": "2026-11-26T08:18:30+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 17.71, "params": {"motion": "pan_left", "duration_s": 7.083}, "key": "00d22f6a67dee564"}
+{"ts": "2026-11-26T08:18:31+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 15.99, "params": {"motion": "pan_right", "duration_s": 7.875}, "key": "0a60d6c31c375113"}
+{"ts": "2026-11-26T08:18:33+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 17.7, "params": {"motion": "pan_right", "duration_s": 7.875}, "key": "734842a0692ee228"}
+{"ts": "2026-11-26T08:18:40+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 16.13, "params": {"motion": "pull_out", "duration_s": 11.0}, "key": "93d6a850e201db78"}
+{"ts": "2026-11-26T08:18:42+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-kenburns", "ok": true, "latency_s": 12.02, "params": {"motion": "pull_out", "duration_s": 11.0}, "key": "a7d2b9666a351be4"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "assemble", "lang": "am", "model": "ffmpeg", "ok": true, "latency_s": 109.99, "params": {"duration_s": 108.79, "loudnorm_input_i": "-18.92", "subtitle_cues": 23}}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "f51a1a6825cfd5c6"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s1_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "e44442b5bdd8d9b7"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "fc2495674f0301a2"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s1_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "872c02c1830ed3c6"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "18bdb931a7fbbb85"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ca40e54b34a7b96b"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s2_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "2d5888155694242c"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "e4efc939be5cf84b"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s2_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "577c62a3fdcaea4c"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "77e3d9ac506d4e6f"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s3_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "191bcac92fd58eb0"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "5438a7da468725db"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s2_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "03ad5d1d0282436b"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s3_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "04604d2489599a27"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "8c78ff5944530822"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s4_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "cc5533c473ccd126"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "7db774ca50790a78"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s4_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "67ea12ea4d08d4d5"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ee102ba87086042b"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s4_3", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "42f000542ab076e5"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "6f9cb2cc1c5d86b0"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "ef15a5eb843224a9"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s5_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "4ee2c272c60d375c"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "d190a4cc053cca77"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s5_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "2470d3e7d199afde"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s6_1", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "e7f6c948cca8c56f"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "16x9", "cache": "hit", "key": "6d853d4e2012ce3d"}
+{"ts": "2026-11-26T08:20:33+00:00", "stage": "shots", "shot": "s6_2", "lang": "en", "aspect": "9x16", "cache": "hit", "key": "43a5175cb5a79689"}
+{"ts": "2026-11-26T08:20:54+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 20.85, "params": {"motion": "push_in", "duration_s": 8.083}, "key": "344b0fefaef78564"}
+{"ts": "2026-11-26T08:20:54+00:00", "stage": "shots", "shot": "s1_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 21.4, "params": {"motion": "push_in", "duration_s": 8.083}, "key": "3879f38df8e64e0b"}
+{"ts": "2026-11-26T08:21:04+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 31.55, "params": {"motion": "pan_right", "duration_s": 10.5}, "key": "04337294d8a5a301"}
+{"ts": "2026-11-26T08:21:06+00:00", "stage": "shots", "shot": "s1_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 33.36, "params": {"motion": "pan_right", "duration_s": 10.5}, "key": "8c12b9a75dadf60a"}
+{"ts": "2026-11-26T08:21:12+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 18.16, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "b90553f18b8678c9"}
+{"ts": "2026-11-26T08:21:13+00:00", "stage": "shots", "shot": "s2_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 19.63, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "81c00ffaf51a6c86"}
+{"ts": "2026-11-26T08:21:32+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 18.57, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "1cdc105ee180120d"}
+{"ts": "2026-11-26T08:21:32+00:00", "stage": "shots", "shot": "s2_3", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 19.63, "params": {"motion": "push_in", "duration_s": 5.958}, "key": "993c7ade2be6e6bf"}
+{"ts": "2026-11-26T08:21:32+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 26.2, "params": {"motion": "pan_left", "duration_s": 8.333}, "key": "6b41b7ddd136ff9f"}
+{"ts": "2026-11-26T08:21:33+00:00", "stage": "shots", "shot": "s2_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 28.77, "params": {"motion": "pan_left", "duration_s": 8.333}, "key": "ba44684fc7817484"}
+{"ts": "2026-11-26T08:21:53+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 21.24, "params": {"motion": "static", "duration_s": 6.417}, "key": "a1774003a0e48cf5"}
+{"ts": "2026-11-26T08:21:54+00:00", "stage": "shots", "shot": "s3_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 22.03, "params": {"motion": "static", "duration_s": 6.417}, "key": "f3f341c4acfd4bce"}
+{"ts": "2026-11-26T08:21:55+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 22.27, "params": {"motion": "push_in", "duration_s": 7.708}, "key": "71d0afe0e233da68"}
+{"ts": "2026-11-26T08:21:56+00:00", "stage": "shots", "shot": "s3_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 23.33, "params": {"motion": "push_in", "duration_s": 7.708}, "key": "07c37c6f92e395ee"}
+{"ts": "2026-11-26T08:22:14+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 18.92, "params": {"motion": "push_in", "duration_s": 5.583}, "key": "e282b1645a8762a8"}
+{"ts": "2026-11-26T08:22:15+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 21.23, "params": {"motion": "pull_out", "duration_s": 6.708}, "key": "5adab34f8bcce474"}
+{"ts": "2026-11-26T08:22:15+00:00", "stage": "shots", "shot": "s4_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 20.63, "params": {"motion": "pull_out", "duration_s": 6.708}, "key": "44367a0a06d0a0a8"}
+{"ts": "2026-11-26T08:22:15+00:00", "stage": "shots", "shot": "s4_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 18.96, "params": {"motion": "push_in", "duration_s": 5.583}, "key": "2d927c56795bbb23"}
+{"ts": "2026-11-26T08:22:32+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 17.39, "params": {"motion": "pan_right", "duration_s": 6.708}, "key": "9edb48e89a8aad23"}
+{"ts": "2026-11-26T08:22:34+00:00", "stage": "shots", "shot": "s4_3", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 19.15, "params": {"motion": "pan_right", "duration_s": 6.708}, "key": "69f4b5a7442e9fef"}
+{"ts": "2026-11-26T08:22:34+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 19.57, "params": {"motion": "push_in", "duration_s": 5.875}, "key": "d32cb336065124ad"}
+{"ts": "2026-11-26T08:22:34+00:00", "stage": "shots", "shot": "s5_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 19.73, "params": {"motion": "push_in", "duration_s": 5.875}, "key": "ca59c520e9936586"}
+{"ts": "2026-11-26T08:22:58+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 26.41, "params": {"motion": "pan_left", "duration_s": 7.083}, "key": "3145dd4390d0c82b"}
+{"ts": "2026-11-26T08:23:00+00:00", "stage": "shots", "shot": "s5_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 26.32, "params": {"motion": "pan_left", "duration_s": 7.083}, "key": "2b304a5148bf6e08"}
+{"ts": "2026-11-26T08:23:00+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 25.79, "params": {"motion": "pan_right", "duration_s": 7.875}, "key": "e3719c4a02cbb86e"}
+{"ts": "2026-11-26T08:23:01+00:00", "stage": "shots", "shot": "s6_1", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 27.18, "params": {"motion": "pan_right", "duration_s": 7.875}, "key": "c4e12b84730ced0e"}
+{"ts": "2026-11-26T08:23:21+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "16x9", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 22.43, "params": {"motion": "pull_out", "duration_s": 11.0}, "key": "467471d9b8de794b"}
+{"ts": "2026-11-26T08:23:21+00:00", "stage": "shots", "shot": "s6_2", "lang": "am", "aspect": "9x16", "model": "ffmpeg-clip+boomerang", "ok": true, "latency_s": 20.73, "params": {"motion": "pull_out", "duration_s": 11.0}, "key": "dbfd64ba2379a87b"}
+{"ts": "2026-11-26T08:25:52+00:00", "stage": "assemble", "lang": "am", "model": "ffmpeg", "ok": true, "latency_s": 150.88, "params": {"duration_s": 108.79, "loudnorm_input_i": "-18.92", "subtitle_cues": 23}}

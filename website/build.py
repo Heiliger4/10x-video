@@ -221,7 +221,7 @@ SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 {credit}
 <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></aside>
 <main id="app" tabindex="-1">{body}</main></div>
-<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech, images by FLUX.1 schnell, score composed in code. The story of Kalid is a traditional legend, not a verified historical account.<span class="foot-note">Independent submission to the 10 Academy AI-Content Generation challenge. This is not an official 10 Academy website; the 10 Academy name and logo belong to their owners.</span></footer>
+<footer class="foot">{by}<b>Made with AI.</b> Narration by Gemini text-to-speech (English) and Microsoft Ameha (Amharic), images by FLUX.1 schnell, score composed in code. The story of Kalid is a traditional legend, not a verified historical account.<span class="foot-note">Independent submission to the 10 Academy AI-Content Generation challenge. This is not an official 10 Academy website; the 10 Academy name and logo belong to their owners.</span></footer>
 {script}</body></html>"""
 
 ROUTES = [("film", "Film"), ("review", "For reviewers"), ("storyboard", "Storyboard"), ("pipeline", "Pipeline"), ("wan", "Kaggle · Wan 2.2"), ("telemetry", "Telemetry"), ("journal", "Journal")]

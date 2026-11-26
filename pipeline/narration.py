@@ -1,4 +1,6 @@
-"""Stage: narration. One Gemini TTS call per scene, cached by hash(text, voice, style).
+"""Stage: narration. One TTS call per scene, cached by hash(text, voice, style).
+Gemini TTS reads every language unless voice.engine_by_lang names another engine for that language
+(Amharic uses Microsoft's am-ET-AmehaNeural through the edge-tts library: Gemini mispronounced Amharic).
 
 The free tier allows ~10 TTS requests per day, so caching is not optional. If every model in
 voice.models is out of quota, the scene gets a timed silent placeholder (estimated from word
@@ -59,8 +61,39 @@ def leaked(transcript: str, style: str) -> bool:
     return sum(w in head for w in words) >= 3
 
 
+def synth_edge(scene, cfg) -> tuple[str, str]:
+    """Microsoft neural voice via edge-tts (unofficial client of the Edge read-aloud service). Returns (wav path, model)."""
+    import asyncio
+
+    import edge_tts
+    voice, rate = cfg["voice"], cfg.get("rate", "+0%")
+    key = input_hash("tts-edge", voice, rate, scene["narration"])
+    cached = CACHE / f"{scene['id']}_{key}.wav"
+    model = f"edge-tts:{voice}"
+    if cached.exists():
+        log_run(stage="narration", shot=scene["id"], model=model, cache="hit", key=key)
+        return str(cached), model
+    mp3, err, t0 = CACHE / f"{scene['id']}_{key}.mp3", None, time.time()
+    for attempt in range(1, 5):
+        try:
+            asyncio.run(edge_tts.Communicate(scene["narration"], voice, rate=rate).save(str(mp3)))
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1", str(cached)], check=True)
+            mp3.unlink(missing_ok=True)
+            log_run(stage="narration", shot=scene["id"], provider="edge-tts", model=model, attempt=attempt, ok=True,
+                    latency_s=round(time.time() - t0, 2), params={"voice": voice, "rate": rate}, key=key)
+            return str(cached), model
+        except Exception as e:  # noqa: BLE001 - the service sometimes returns no audio; retry
+            err = str(e)[:150]
+            log_run(stage="narration", shot=scene["id"], provider="edge-tts", model=model, attempt=attempt, ok=False, error=err)
+            time.sleep(3 * attempt)
+    raise RuntimeError(f"edge-tts: {err}")
+
+
 def synth(scene, voice, lang="en") -> tuple[str, str]:
     """Returns (path to cached wav, model used) or raises if every model failed."""
+    cfg = voice.get("engine_by_lang", {}).get(lang)
+    if cfg and cfg.get("engine") == "edge":
+        return synth_edge(scene, cfg)
     errors = []
     for model in voice["models"]:
         key = input_hash("tts", model, voice["voice_name"], voice["style"], scene["narration"])
